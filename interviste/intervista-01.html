@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intervista a Mirko - FC VINCI TU | FantaBagarospi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f1ea;
+            --card-bg: #ffffff;
+            --primary-color: #d90429;
+            --secondary-color: #1d3557;
+            --accent-bg: #fff3f3;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #2b2d42;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .interview-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 3px solid var(--border-color);
+            box-shadow: 8px 8px 0px var(--border-color);
+            padding: 35px;
+            position: relative;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 5px 12px;
+            margin-bottom: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .interview-header {
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .interview-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            line-height: 1.15;
+            margin: 0 0 10px 0;
+            color: var(--text-dark);
+        }
+
+        .interview-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .meta-info {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+        }
+
+        .qa-block {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .qa-block:last-of-type {
+            border-bottom: none;
+            margin-bottom: 15px;
+            padding-bottom: 0;
+        }
+
+        .question-title {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--secondary-color);
+            margin: 0 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .answer-box {
+            background-color: #f8f9fa;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .speaker-label {
+            font-weight: 900;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .answer-text {
+            margin: 0;
+            font-size: 1rem;
+            color: #111;
+        }
+
+        .editorial-jab {
+            background-color: var(--accent-bg);
+            border: 2px solid var(--primary-color);
+            padding: 14px 18px;
+            font-size: 0.92rem;
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .jab-badge {
+            font-weight: 900;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .editorial-jab p {
+            margin: 0;
+            font-style: italic;
+            color: #333;
+        }
+
+        .verdict-box {
+            margin-top: 30px;
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .verdict-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffb703;
+        }
+
+        .verdict-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .interview-container {
+                padding: 20px;
+                box-shadow: 4px 4px 0px var(--border-color);
+            }
+            .interview-header h1 {
+                font-size: 1.75rem;
+            }
+            .editorial-jab {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<article class="interview-container">
+    <div class="interview-header">
+        <span class="category-badge">🎙️ Faccia a Faccia Senza Pietà</span>
+        <h1>Mirko si confessa: «Ho paura di non arrivare al panettone... e minaccio i miei attaccanti!»</h1>
+        <p class="interview-subtitle">Tra manite subite, mal di trasferta e un reparto offensivo da rifare dal dentista: il presidente di FC VINCI TU non le manda a dire.</p>
+        <div class="meta-info">Ospite: Pres. Mirko (FC VINCI TU) • A cura della Redazione FantaBagarospi</div>
+    </div>
+
+    <!-- DOMANDA 1 -->
+    <section class="qa-block">
+        <div class="question-title">1. Un nome, una promessa</div>
+        <p class="question-text">«Presidente, quattro vittorie in undici giornate, appena due punti nelle ultime tre e una sonora manita rimediata contro AC Cipichia. A questo punto, FC VINCI TU è il nome della squadra o un invito rivolto agli avversari?»</p>
+        
+        <div class="answer-box">
+            <span class="speaker-label">🎙️ Pres. Mirko:</span>
+            <p class="answer-text">«Sicuramente ci si aspetta di più dalla squadra e da quei giocatori che l’anno scorso ci hanno portato al titolo. Il peso e la responsabilità stanno incidendo sicuramente sulla stagione, e ciò che preoccupa di più non è il cenone non ancora digerito, ma la paura di non arrivare al panettone di Natale.»</p>
+        </div>
+
+        <div class="editorial-jab">
+            <span class="jab-badge">🔥 La stoccata della Redazione</span>
+            <p>Caro Presidente, più che al panettone di Natale qui bisogna vedere se arrivate al torrone dei morti. E comunque, dopo i cinque schiaffi presi da AC Cipichia, consigliamo di cambiare direttamente nome alla società in <strong>"FC VINCI TU (MA PROPRIO TUTTI)"</strong>: almeno fate beneficenza con trasparenza.</p>
+        </div>
+    </section>
+
+    <!-- DOMANDA 2 -->
+    <section class="qa-block">
+        <div class="question-title">2. Il mistero delle coppe</div>
+        <p class="question-text">«Secondo nel girone di Champions e reduce da due vittorie consecutive in Coppa Italia, mentre in campionato fatica a trovare continuità. È una precisa strategia societaria puntare sulle coppe o semplicemente i suoi giocatori non hanno ancora capito quale competizione stanno disputando?»</p>
+        
+        <div class="answer-box">
+            <span class="speaker-label">🎙️ Pres. Mirko:</span>
+            <p class="answer-text">«Non so cosa ci stia remando contro ma ogni volta che andiamo in trasferta sembra di andare in guerra e i miei giocatori si cacano sotto, farò richiesta alla lega di farci giocare solo in casa.»</p>
+        </div>
+
+        <div class="editorial-jab">
+            <span class="jab-badge">🔥 La stoccata della Redazione</span>
+            <p>La Lega ha già preso in carico la richiesta, Presidente, ma per sicurezza vi conviene mettere l'Imodium direttamente nelle borracce al posto dei sali minerali. Nota di merito per la sincerità: pochi club ammettono con tanta eleganza di avere una rosa con l'intestino più fragile della fase difensiva.</p>
+        </div>
+    </section>
+
+    <!-- DOMANDA 3 -->
+    <section class="qa-block">
+        <div class="question-title">3. Il caso Kolo Muani</div>
+        <p class="question-text">«Ha investito 85 crediti in Kolo Muani, oltre il 70% della spesa per l'intero reparto offensivo, e adesso il francese le regala un'espulsione e due giornate di squalifica. Presidente, pensava di acquistare un attaccante o un abbonamento VIP in tribuna?»</p>
+        
+        <div class="answer-box">
+            <span class="speaker-label">🎙️ Pres. Mirko:</span>
+            <p class="answer-text">«Che la squadra abbia puntato tutto su Nico Paz lo sanno tutti, forse un errore? Forse un rischio? Forse una genialata? Lo sapremo a fine anno, cercheremo di fare un mercato mirato a gennaio e soprattutto spero che gli attaccanti che abbiamo inizino ad essere più incisivi, altrimenti gli incisivi glieli faccio cadere a pugni.»</p>
+        </div>
+
+        <div class="editorial-jab">
+            <span class="jab-badge">🔥 La stoccata della Redazione</span>
+            <p>Splendido tentativo di depistaggio su Nico Paz pur di non pronunciare quei maledetti 85 crediti spesi per Kolo Muani! Nel frattempo, i suoi attaccanti hanno già chiamato l'associazione calciatori per chiedere il caschetto integrale agli allenamenti: i gol non arrivano, ma almeno il fatturato del dentista di fiducia del Presidente è salvo.</p>
+        </div>
+    </section>
+
+    <div class="verdict-box">
+        <h3>📋 Pagella dell'Intervista: Voto 7.5 (alla sincerità intestinale)</h3>
+        <p>Mirko non cerca alibi (a parte i bagni degli stadi in trasferta) e promette maniere forti per gennaio. Riuscirà FC VINCI TU a invertire la rotta o dovremo preparare i fazzoletti prima di Capodanno? Ai posteri (e al calendario) l'ardua sentenza.</p>
+    </div>
+</article>
+
+</body>
+</html>

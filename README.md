@@ -17,9 +17,4 @@ Questo sito raccoglie giornali, interviste e polemiche della lega in cui:
 
 Il sito è pubblicato tramite **GitHub Pages**.
 
-👉 **Sito Fanta Bagarospi:** inserire qui il link del sito
-
-Esempio:
-
-```text
-https://NOME-UTENTE.github.io/fanta-bagarospi/
+👉 **Sito Fanta Bagarospi:** https://github.io/rinaldoclemente/fanta-bagarospi/)

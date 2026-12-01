@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FantaBagarospi - Intervista a FC Schifo Al Cazzo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@600;700&display=swap');
+
+    :root {
+      --bg-page: #f4f4f0;
+      --card-bg: #ffffff;
+      --primary: #111827;
+      --accent: #e11d48; /* Rosso cartellino */
+      --highlight-bg: #fef9c3; /* Giallo ammonizione */
+      --highlight-border: #eab308;
+      --cry-bg: #e0f2fe; /* Azzurro lacrime */
+      --cry-border: #0284c7;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .interview-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: 8px 8px 0px var(--primary);
+      overflow: hidden;
+    }
+
+    /* Header dell'intervista */
+    .interview-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .interview-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .interview-subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      font-style: italic;
+    }
+
+    /* Corpo Q&A */
+    .interview-body {
+      padding: 32px;
+    }
+
+    .qa-block {
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 2px dashed #e5e7eb;
+    }
+
+    .qa-block:last-of-type {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+    }
+
+    .question-tag {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-text {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* Risposta Presidente */
+    .answer-box {
+      background-color: #f9fafb;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    /* Frecciatina / Commento pungente */
+    .roast-box {
+      background-color: var(--highlight-bg);
+      border: 2px solid var(--highlight-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .roast-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: #854d0e;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .roast-text {
+      color: #422006;
+      font-style: italic;
+    }
+
+    /* Nota post-intervista */
+    .post-note-box {
+      background-color: var(--cry-bg);
+      border: 2px dashed var(--cry-border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      text-align: center;
+      color: #0c4a6e;
+    }
+
+    .post-note-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+      color: #0369a1;
+    }
+
+    .post-note-text {
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .interview-footer {
+      background-color: #f3f4f6;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 2px solid #e5e7eb;
+    }
+
+    @media (max-width: 600px) {
+      .interview-header, .interview-body {
+        padding: 20px;
+      }
+      .interview-title {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="interview-container">
+    <!-- INTESTAZIONE -->
+    <header class="interview-header">
+      <span class="badge">🎙️ FantaBagarospi • Zona Mista</span>
+      <h1 class="interview-title">Intervista al Presidente di FC Schifo Al Cazzo</h1>
+      <p class="interview-subtitle">«La caduta dell'impero»</p>
+    </header>
+
+    <!-- CORPO DELL'INTERVISTA -->
+    <div class="interview-body">
+
+      <!-- DOMANDA 1 -->
+      <section class="qa-block">
+        <span class="question-tag">1. Dalla storia alla preistoria</span>
+        <p class="question-text">
+          «Presidente, con otto trofei è il club più titolato della Bagarospi, eppure quest'anno ha conquistato appena 9 punti in 11 giornate, con sei sconfitte. Dopo una scorsa stagione già deludente, dobbiamo parlare di un periodo di transizione o possiamo ufficialmente trasformare la sede societaria in un museo?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Schifo Al Cazzo</span>
+          <p class="answer-text">
+            «Innanzitutto vorrei ricordare che stiamo parlando di una società che ha vinto otto trofei. Otto. Non otto partite, otto trofei. C'è una differenza sostanziale tra chi scrive la storia e chi si limita a leggerla. I nove punti? Sono un dato statistico. Prendiamo gol anche da Antonio Picci, tripletta di Bobcek, doppio assist di Cuoto, Kolo Muani, Noslin... contro di noi anche mia nonna si rivela Ronaldo il fenomeno.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Otto trofei in bacheca, ma a furia di spolverarli vi è venuta la silicosi. Il museo è già pronto, manca solo il biglietto d'ingresso: "9 punti in 11 giornate" sembra più il codice fiscale che la classifica. E a questo punto convocate pure la nonna in porta, almeno esce sulle palle alte.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 2 -->
+      <section class="qa-block">
+        <span class="question-tag">2. Il mercato dei miracoli</span>
+        <p class="question-text">
+          «Ha investito 97 crediti su Højlund, 39 su Pinamonti e 40 su Rabiot: praticamente metà del budget su tre giocatori, per ottenere appena due vittorie in campionato. Il direttore sportivo gode ancora della sua fiducia o l'unica cosa che sa fare bene è spendere?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Schifo Al Cazzo</span>
+          <p class="answer-text">
+            «Il problema principale non sono i 97 crediti su Højlund, ma aver speso soldi su giocatori che sembravano di prospettiva... sì, ma per lavorare in fabbrica. Pinamonti, Vitinha, Casadei e Vojvoda solo alcuni esempi di giocatori che anche la madre ha dimenticato.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Più che un'asta di fantacalcio sembrava la lista della spesa fatta da ubriachi al discount. Metà budget per vincere due partite: a questi ritmi il DS non va cacciato, va direttamente messo sotto tutela amministrativa. Almeno in fabbrica timbrano il cartellino, in campo neanche quello.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 3 -->
+      <section class="qa-block">
+        <span class="question-tag">3. Il passaggio di consegne</span>
+        <p class="question-text">
+          «IsoTeam, campione in carica, le ha rifilato un 5-2 sia in campionato che in Champions League. Considerando il suo glorioso passato, brucia di più perdere contro i nuovi campioni o rendersi conto che ormai sono gli avversari a sperare di incontrarla nei sorteggi?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Schifo Al Cazzo</span>
+          <p class="answer-text">
+            «I due 5-2 contro IsoTeam? Episodi isolati, assolutamente non rappresentativi. In questi anni forse i campioni in carica hanno dimenticato le sonore sconfitte rifilate, e i mesi passati a ristagnare nella bassa classifica.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Due 5-2 di fila sono "episodi isolati" solo se il pallottoliere vi si è rotto dopo il terzo gol. Parlare del passato quando oggi fate da bancomat e gol-average per tutti è un classico da grande decaduto: ormai nei sorteggi non vi teme più nessuno, al massimo vi fanno l'elemosina.
+          </p>
+        </div>
+      </section>
+
+      <!-- NOTA POST-INTERVISTA -->
+      <aside class="post-note-box">
+        <span class="post-note-label">😭 Fuori onda • Nota dopo l'intervista</span>
+        <p class="post-note-text">«Dopo questa vado a piangere nel mio angolino.»</p>
+      </aside>
+
+    </div>
+
+    <!-- PIE' DI PAGINA -->
+    <footer class="interview-footer">
+      Redazione <strong>FantaBagarospi</strong> • Si prega di non lasciare oggetti contundenti vicino al Presidente durante la lettura.
+    </footer>
+  </article>
+
+</body>
+</html>

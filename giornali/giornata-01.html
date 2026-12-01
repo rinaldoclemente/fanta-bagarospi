@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gazzetta dei Bagarospi - 1ª Giornata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gazzetta-pink: #f4b8cc;
+      --gazzetta-pink-dark: #e89cb6;
+      --gazzetta-ink: #141414;
+      --gazzetta-muted: #383838;
+      --gazzetta-accent: #b80d3d;
+      --gazzetta-card: rgba(255, 250, 252, 0.72);
+      --gazzetta-border: #1a1a1a;
+      --gazzetta-paper-bg: #d99cb1; /* Sfondo pagina web */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--gazzetta-paper-bg);
+      color: var(--gazzetta-ink);
+      font-family: 'Source Sans 3', sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 10px 20px;
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--gazzetta-ink);
+    }
+
+    .btn-stampa {
+      appearance: none;
+      border: 2px solid #ffffff;
+      background: var(--gazzetta-accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-stampa:hover {
+      background: #8f082e;
+      transform: translateY(-1px);
+    }
+
+    .paper {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto 32px;
+      padding: 12mm 13mm 14mm;
+      background-color: var(--gazzetta-pink);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--gazzetta-border);
+      position: relative;
+    }
+
+    .masthead {
+      border-top: 4px solid var(--gazzetta-ink);
+      border-bottom: 3px solid var(--gazzetta-ink);
+      padding: 6px 0 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .masthead-subtop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gazzetta-ink);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .logo-title {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 44px;
+      line-height: 0.96;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      transform: skewX(-7deg);
+      display: inline-block;
+      color: var(--gazzetta-ink);
+      margin: 2px 0;
+    }
+
+    .logo-title span {
+      color: var(--gazzetta-accent);
+    }
+
+    .masthead-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gazzetta-muted);
+      margin-top: 3px;
+    }
+
+    .hero-banner {
+      background: var(--gazzetta-ink);
+      color: #fff6f9;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-left: 6px solid var(--gazzetta-accent);
+    }
+
+    .hero-kicker {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ff9ebb;
+      margin-bottom: 3px;
+    }
+
+    .hero-headline {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 27px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      margin: 0 0 6px;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #f7e6ec;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .article-card {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 10px;
+    }
+
+    .article-tag {
+      display: inline-block;
+      background: var(--gazzetta-accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      line-height: 1.12;
+      text-transform: uppercase;
+      margin: 0 0 5px;
+      color: var(--gazzetta-ink);
+    }
+
+    .article-body {
+      margin: 0;
+      font-size: 12.6px;
+      line-height: 1.4;
+      color: #1b1b1b;
+      text-align: justify;
+    }
+
+    .article-body strong {
+      color: #000000;
+    }
+
+    .callout-box {
+      background: #ffe6ee;
+      border: 2px solid var(--gazzetta-ink);
+      border-top: 4px solid var(--gazzetta-accent);
+      padding: 8px 10px;
+    }
+
+    .paper-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 2px solid var(--gazzetta-ink);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gazzetta-muted);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        background-color: var(--gazzetta-pink) !important;
+        width: 210mm;
+        height: 297mm;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .paper {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 10mm 12mm;
+        box-shadow: none;
+        border: none;
+        background-color: var(--gazzetta-pink) !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .paper {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 12px;
+        border: none;
+      }
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+      .logo-title {
+        font-size: 32px;
+      }
+      .hero-headline {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="btn-stampa" onclick="window.print()">Stampa</button>
+  </div>
+
+  <main class="paper">
+    <header class="masthead">
+      <div class="masthead-subtop">
+        <span>Campionato Fantabagarospi 2027</span>
+        <span>1ª Giornata</span>
+        <span>Edizione Storica· Pronti, partenza... panico!</span>
+      </div>
+      <div class="logo-title">Gazzetta <span>dei Bagarospi</span></div>
+      <div class="masthead-tagline">Il quotidiano rosa per chi non ha mai capito niente di calcio</div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-kicker">Tennista in vetta · Esordio shock</div>
+      <h1 class="hero-headline">MignotTimgham: lezione di ippica, corto muso e primo posto!</h1>
+      <p class="hero-lead">
+        Avvio di campionato col botto: <strong>MignotTimgham Forest</strong> (78) fa sul serio e si prende subito la testa della classifica con una vittoria di misura che definire "allegriana" è riduttivo. Vince 1-0 contro un disorientato <strong>FC Schifo al Cazzo</strong> (58), confermando che per essere primi non serve lo spettacolo, basta il "corto muso" e la benedizione dei santi.
+      </p>
+    </section>
+
+    <div class="grid-main">
+      <div class="col-left">
+        <article class="article-card">
+          <span class="article-tag">Prima Pagina · Goleada</span>
+          <h2 class="article-title">Myron non ha pietà: 6-1 a SCARSENAL!</h2>
+          <p class="article-body">
+            Esordio da incubo per <strong>SCARSENAL</strong> (69) travolto <strong>6-1</strong> da un <strong>F.C. MYRON</strong> (95) in stato di grazia. È stato un monologo assoluto, una vera e propria esecuzione che ha lasciato il povero Scarsenal a raccogliere i pezzi. L'allenatore di Myron, dopo mesi di critiche, si gode la fiducia ritrovata da parte di una società che, probabilmente, nemmeno ci credeva più.
+          </p>
+        </article>
+
+        <article class="article-card">
+            <span class="article-tag">Tennis di inizio campionato</span>
+            <h2 class="article-title">Porco acciso rifila 6 pallini a NjeCapitNient</h2>
+            <p class="article-body">
+                Altro match che si è trasformato in una partita di tennis: <strong>FC PORCOACCISO</strong> (92) liquida <strong>Njie Capit' Nient'</strong> (72.5) con un sonoro <strong>6-2</strong>. Un esordio amaro per la nuova squadra di Malen, che a quanto pare ha cambiato solo il nome, non l'abitudine a perdere malamente.
+            </p>
+        </article>
+      </div>
+
+      <div class="col-right">
+        <article class="callout-box">
+            <span class="article-tag">Agganci importanti · Pareggio Salvezza</span>
+            <h2 class="article-title">Vinci Tu e Cipicchia partono forte · 2-2 tra Friariell e Real Bosco</h2>
+            <p class="article-body">
+                Muovono subito la classifica con tre punti pesanti <strong>FC VINCI TU</strong> (72) e <strong>AC Cipicchia</strong> (77), che iniziano la stagione con il piede giusto mettendosi in scia alle capolista. Finisce invece in parità, <strong>2-2</strong>, lo scontro salvezza tra <strong>SSC FRIARIELL</strong> (75.5) e <strong>FC REAL BOSCO</strong> (75): un punto che serve a poco per il morale, ma che muove almeno la casella dei punti in un campionato che si preannuncia lunghissimo.
+            </p>
+        </article>
+
+        <article class="article-card">
+            <span class="article-tag">Prima Pagina</span>
+            <h2 class="article-title">Il commento della redazione: che inizio!</h2>
+            <p class="article-body">
+                È stata una prima giornata ricca di sorprese, goleade e conferme inaspettate. MignotTimgham è la squadra da battere? Probabile. Scarsenal deve correre ai ripari? Sicuramente. Ci aspettano settimane di passione e fantabestemmie. E ricordate: qui nessuno vince mai per competenza, ma solo per botte di fortuna sfacciata.
+            </p>
+        </article>
+      </div>
+    </div>
+
+    <footer class="paper-footer">
+      <span>GAZZETTA DEI BAGAROSPI · Fantacalcio 2027</span>
+      <span>Testata giornalistica online con zero pretese</span>
+    </footer>
+  </main>
+</body>
+</html>

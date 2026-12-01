@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gazzetta dei Bagarospi - 10ª Giornata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gazzetta-pink: #f4b8cc;
+      --gazzetta-ink: #141414;
+      --gazzetta-muted: #383838;
+      --gazzetta-accent: #b80d3d;
+      --gazzetta-card: rgba(255, 250, 252, 0.72);
+      --gazzetta-border: #1a1a1a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #d99cb1; color: var(--gazzetta-ink);
+      font-family: 'Source Sans 3', sans-serif;
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: flex-end; align-items: center;
+      padding: 10px 20px; background: rgba(20, 20, 20, 0.92);
+      border-bottom: 2px solid var(--gazzetta-ink);
+    }
+    .btn-stampa {
+      appearance: none; border: 2px solid #ffffff;
+      background: var(--gazzetta-accent); color: #ffffff;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 14px;
+      letter-spacing: 1px; text-transform: uppercase; padding: 8px 18px;
+      cursor: pointer; border-radius: 3px;
+    }
+    .paper {
+      width: 210mm; min-height: 297mm; margin: 18px auto 32px;
+      padding: 12mm 13mm 14mm; background-color: var(--gazzetta-pink);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28); border: 1px solid var(--gazzetta-border);
+    }
+    .masthead {
+      border-top: 4px solid var(--gazzetta-ink); border-bottom: 3px solid var(--gazzetta-ink);
+      padding: 6px 0 8px; margin-bottom: 10px; text-align: center;
+    }
+    .masthead-subtop {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      border-bottom: 1px solid var(--gazzetta-ink); padding-bottom: 4px; margin-bottom: 6px;
+    }
+    .logo-title {
+      font-family: 'Anton', 'Oswald', sans-serif; font-size: 44px; line-height: 0.96;
+      letter-spacing: -0.5px; text-transform: uppercase; transform: skewX(-7deg);
+      display: inline-block; color: var(--gazzetta-ink); margin: 2px 0;
+    }
+    .logo-title span { color: var(--gazzetta-accent); }
+    .masthead-tagline {
+      font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
+      font-size: 13px; color: var(--gazzetta-muted); margin-top: 3px;
+    }
+    .hero-banner {
+      background: var(--gazzetta-ink); color: #fff6f9;
+      padding: 10px 14px; margin-bottom: 12px; border-left: 6px solid var(--gazzetta-accent);
+    }
+    .hero-kicker {
+      font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.4px;
+      text-transform: uppercase; color: #ff9ebb; margin-bottom: 3px;
+    }
+    .hero-headline {
+      font-family: 'Anton', 'Oswald', sans-serif; font-size: 27px; line-height: 1.05;
+      text-transform: uppercase; margin: 0 0 6px;
+    }
+    .hero-lead { margin: 0; font-size: 13.5px; line-height: 1.38; color: #f7e6ec; }
+    .grid-main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: start; }
+    .col-left, .col-right { display: flex; flex-direction: column; gap: 10px; }
+    .article-card { background: var(--gazzetta-card); border: 1.5px solid var(--gazzetta-border); padding: 8px 10px; }
+    .callout-box {
+      background: #ffe6ee; border: 2px solid var(--gazzetta-ink);
+      border-top: 4px solid var(--gazzetta-accent); padding: 8px 10px;
+    }
+    .article-tag {
+      display: inline-block; background: var(--gazzetta-accent); color: #ffffff;
+      font-family: 'Oswald', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.9px; text-transform: uppercase; padding: 2px 6px; margin-bottom: 4px;
+    }
+    .article-title {
+      font-family: 'Oswald', sans-serif; font-size: 17px; line-height: 1.12;
+      text-transform: uppercase; margin: 0 0 5px; color: var(--gazzetta-ink);
+    }
+    .article-body { margin: 0; font-size: 12.6px; line-height: 1.4; color: #1b1b1b; text-align: justify; }
+    .tables-section { margin-top: 12px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; align-items: start; }
+    .table-box { background: var(--gazzetta-card); border: 1.5px solid var(--gazzetta-border); padding: 8px 9px; }
+    .table-heading {
+      font-family: 'Anton', 'Oswald', sans-serif; font-size: 16px; text-transform: uppercase;
+      margin: 0 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--gazzetta-ink);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .table-heading span { font-family: 'Oswald', sans-serif; font-size: 10px; color: var(--gazzetta-accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 11.4px; }
+    th {
+      font-family: 'Oswald', sans-serif; font-size: 10.5px; text-transform: uppercase;
+      background: var(--gazzetta-ink); color: #ffffff; padding: 4px 5px; text-align: left;
+    }
+    th.num, td.num { text-align: right; }
+    th.center, td.center { text-align: center; }
+    td { padding: 3.5px 5px; border-bottom: 1px solid rgba(20, 20, 20, 0.18); line-height: 1.22; }
+    tr:last-child td { border-bottom: none; }
+    tr.first-place td { background: rgba(184, 13, 61, 0.12); font-weight: 700; }
+    .score-pill {
+      display: inline-block; background: var(--gazzetta-ink); color: #ffffff;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 11px;
+      padding: 1px 6px; border-radius: 2px; white-space: nowrap;
+    }
+    .paper-footer {
+      margin-top: 10px; padding-top: 6px; border-top: 2px solid var(--gazzetta-ink);
+      display: flex; justify-content: space-between; font-family: 'Oswald', sans-serif;
+      font-size: 10px; text-transform: uppercase; color: var(--gazzetta-muted);
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body { background-color: var(--gazzetta-pink) !important; width: 210mm; height: 297mm; }
+      .toolbar { display: none !important; }
+      .paper { width: 210mm; min-height: 297mm; margin: 0; padding: 10mm 12mm; box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="btn-stampa" onclick="window.print()">Stampa</button>
+  </div>
+  <main class="paper">
+    <header class="masthead">
+      <div class="masthead-subtop">
+        <span>Lega Fantabagarospi 2027</span>
+        <span>10ª di Lega · 12ª di Serie A</span>
+        <span>Edizione Pioggia di Schiaffi</span>
+      </div>
+      <div class="logo-title">La Gazzetta <span>dei Bagarospi</span></div>
+      <div class="masthead-tagline">Quando pensi di aver vinto dopo un poker, ma poi ti svegli con la sbornia</div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-kicker">Sorpasso in vetta · Pio Esposito demolisce la capolista</div>
+      <h1 class="hero-headline">Real Bosco umilia Mignottingham 4-0, AC Cipicchia torna re in solitaria!</h1>
+      <p class="hero-lead">
+        Schiaffi a destra e a manca nella 10ª giornata: <strong>FC REAL BOSCO</strong> (82) travolge <strong>Mignottingham Forest</strong> (60) con un netto <strong>4-0</strong> guidato da un <strong>Pio Esposito</strong> infermabile. Ne approfitta subito <strong>AC Cipicchia</strong> (90), che grazie alla doppietta di <strong>Varela</strong> stende <strong>FC VINCI TU</strong> (71.5) per <strong>5-2</strong> e vola a +2 in testa!
+      </p>
+    </section>
+
+    <div class="grid-main">
+      <div class="col-left">
+        <article class="article-card">
+          <span class="article-tag">Corsa Podio · Aggancio</span>
+          <h2 class="article-title">Porcoacciso aggancia Mignottingham al secondo posto: 3-1 su Myron</h2>
+          <p class="article-body">
+            Non basta a <strong>F.C. MYRON</strong> (70.5) vantare il miglior punteggio totale della lega (769): sul campo comanda <strong>FC PORCOACCISO</strong> (78.5), che vince <strong>3-1</strong> con autorità e sale a quota 19 punti, affiancando Mignottingham Forest sulla seconda piazza del podio.
+          </p>
+        </article>
+
+        <article class="article-card">
+          <span class="article-tag">Flop Post-Sosta &amp; Pareggio</span>
+          <h2 class="article-title">IsoTeam fa scena muta, Scarsenal e Schifo al Cazzo dimenticano i gol</h2>
+          <p class="article-body">
+            Nonostante gli innesti nel turno di sosta, <strong>IsoTeam F.C.</strong> (62.5) riesce nell'impresa di fare schifo contro una corazzata come <strong>SSC E FRIARIELL</strong> (73), che chiude i conti <strong>2-0</strong> grazie ai suoi pupilli milanisti. Pioggia di assist invece tra <strong>SCARSENAL</strong> (75) e <strong>FC Schifo al Cazzo</strong> (71.5): peccato che entrambi si siano dimenticati di fare gol su azione, firmando un <strong>2-2</strong> buono solo per le statistiche.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-right">
+        <article class="callout-box">
+          <span class="article-tag">Articolo d'Onore · 5-6</span>
+          <h2 class="article-title">Dal poker all'hangover: Njie Capit' Nient' fa festini, Fedeli al CC ribalta 6-5!</h2>
+          <p class="article-body">
+            Partita leggendaria tra <strong>Njie Capit' Nient'</strong> (89) e <strong>Fedeli al CC</strong> (92.5): i padroni di casa aprono la giornata con un clamoroso poker di <strong>Malen</strong>, poi sabato sera decidono bene di darsi ai festini e all'alcol, dimenticandosi di rientrare in campo nel secondo tempo. <strong>Fedeli al CC</strong> non molla di un centimetro e, trascinato dalle doppiette di <strong>Osmajic</strong> e <strong>Noslin</strong>, completa una rimonta epica per <strong>6-5</strong>!
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <section class="tables-section">
+      <div class="table-box">
+        <h2 class="table-heading">Risultati 10ª Giornata <span>12ª Serie A</span></h2>
+        <table>
+          <thead>
+            <tr><th>Match</th><th class="center">Esito</th><th class="num">FantaPt</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>FC REAL BOSCO</strong> vs Mignottingham Forest</td><td class="center"><span class="score-pill">4 - 0</span></td><td class="num">82 - 60</td></tr>
+            <tr><td><strong>SSC E FRIARIELL</strong> vs IsoTeam F.C.</td><td class="center"><span class="score-pill">2 - 0</span></td><td class="num">73 - 62.5</td></tr>
+            <tr><td><strong>AC Cipicchia</strong> vs FC VINCI TU</td><td class="center"><span class="score-pill">5 - 2</span></td><td class="num">90 - 71.5</td></tr>
+            <tr><td>Njie Capit' Nient' vs <strong>Fedeli al CC</strong></td><td class="center"><span class="score-pill">5 - 6</span></td><td class="num">89 - 92.5</td></tr>
+            <tr><td><strong>FC PORCOACCISO</strong> vs F.C. MYRON</td><td class="center"><span class="score-pill">3 - 1</span></td><td class="num">78.5 - 70.5</td></tr>
+            <tr><td>SCARSENAL vs FC Schifo al Cazzo</td><td class="center"><span class="score-pill">2 - 2</span></td><td class="num">75 - 71.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-box">
+        <h2 class="table-heading">Classifica Generale <span>Dopo 10 Turni</span></h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Squadra</th><th class="center">G</th><th class="num">Pt</th><th class="num">Pt Tot</th></tr>
+          </thead>
+          <tbody>
+            <tr class="first-place"><td>1</td><td>AC Cipicchia</td><td class="center">10</td><td class="num">21</td><td class="num">764</td></tr>
+            <tr><td>2</td><td>Mignottingham Forest</td><td class="center">10</td><td class="num">19</td><td class="num">704.5</td></tr>
+            <tr><td>3</td><td>FC PORCOACCISO</td><td class="center">10</td><td class="num">19</td><td class="num">735</td></tr>
+            <tr><td>4</td><td>FC REAL BOSCO</td><td class="center">10</td><td class="num">16</td><td class="num">698.5</td></tr>
+            <tr><td>5</td><td>IsoTeam F.C.</td><td class="center">10</td><td class="num">15</td><td class="num">746</td></tr>
+            <tr><td>6</td><td>SCARSENAL</td><td class="center">10</td><td class="num">14</td><td class="num">738.5</td></tr>
+            <tr><td>7</td><td>FC VINCI TU</td><td class="center">10</td><td class="num">14</td><td class="num">705</td></tr>
+            <tr><td>8</td><td>Fedeli al CC</td><td class="center">10</td><td class="num">13</td><td class="num">730.5</td></tr>
+            <tr><td>9</td><td>F.C. MYRON</td><td class="center">10</td><td class="num">13</td><td class="num">769</td></tr>
+            <tr><td>10</td><td>SSC E FRIARIELL</td><td class="center">10</td><td class="num">10</td><td class="num">697.5</td></tr>
+            <tr><td>11</td><td>FC Schifo al Cazzo</td><td class="center">10</td><td class="num">9</td><td class="num">707.5</td></tr>
+            <tr><td>12</td><td>Njie Capit' Nient'</td><td class="center">10</td><td class="num">8</td><td class="num">755.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="paper-footer">
+      <span>La Gazzetta dei Bagarospi · Fantabagarospi 2027</span>
+      <span>Redazione: Zero Pietà, Massima Ironia</span>
+    </footer>
+  </main>
+</body>
+</html>

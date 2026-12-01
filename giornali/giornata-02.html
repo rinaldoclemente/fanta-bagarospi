@@ -1,1 +1,632 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gazzetta dei Bagarospi - 2ª Giornata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gazzetta-pink: #f4b8cc;
+      --gazzetta-pink-dark: #e89cb6;
+      --gazzetta-ink: #141414;
+      --gazzetta-muted: #383838;
+      --gazzetta-accent: #b80d3d;
+      --gazzetta-card: rgba(255, 250, 252, 0.72);
+      --gazzetta-border: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #d99cb1;
+      color: var(--gazzetta-ink);
+      font-family: 'Source Sans 3', sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 10px 20px;
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--gazzetta-ink);
+    }
+
+    .btn-stampa {
+      appearance: none;
+      border: 2px solid #ffffff;
+      background: var(--gazzetta-accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-stampa:hover {
+      background: #8f082e;
+      transform: translateY(-1px);
+    }
+
+    .paper {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto 32px;
+      padding: 12mm 13mm 14mm;
+      background-color: var(--gazzetta-pink);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--gazzetta-border);
+    }
+
+    .masthead {
+      border-top: 4px solid var(--gazzetta-ink);
+      border-bottom: 3px solid var(--gazzetta-ink);
+      padding: 6px 0 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .masthead-subtop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gazzetta-ink);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .logo-title {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 44px;
+      line-height: 0.96;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      transform: skewX(-7deg);
+      display: inline-block;
+      color: var(--gazzetta-ink);
+      margin: 2px 0;
+    }
+
+    .logo-title span {
+      color: var(--gazzetta-accent);
+    }
+
+    .masthead-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gazzetta-muted);
+      margin-top: 3px;
+    }
+
+    .hero-banner {
+      background: var(--gazzetta-ink);
+      color: #fff6f9;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-left: 6px solid var(--gazzetta-accent);
+    }
+
+    .hero-kicker {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ff9ebb;
+      margin-bottom: 3px;
+    }
+
+    .hero-headline {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 27px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      margin: 0 0 6px;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #f7e6ec;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .article-card {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 10px;
+    }
+
+    .article-tag {
+      display: inline-block;
+      background: var(--gazzetta-accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      line-height: 1.12;
+      text-transform: uppercase;
+      margin: 0 0 5px;
+      color: var(--gazzetta-ink);
+    }
+
+    .article-body {
+      margin: 0;
+      font-size: 12.6px;
+      line-height: 1.4;
+      color: #1b1b1b;
+      text-align: justify;
+    }
+
+    .article-body strong {
+      color: #000000;
+    }
+
+    .callout-box {
+      background: #ffe6ee;
+      border: 2px solid var(--gazzetta-ink);
+      border-top: 4px solid var(--gazzetta-accent);
+      padding: 8px 10px;
+    }
+
+    .tables-section {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .table-box {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 9px;
+    }
+
+    .table-heading {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--gazzetta-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .table-heading span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      color: var(--gazzetta-accent);
+      letter-spacing: 0.7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.4px;
+    }
+
+    th {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--gazzetta-ink);
+      color: #ffffff;
+      padding: 4px 5px;
+      text-align: left;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    th.center, td.center {
+      text-align: center;
+    }
+
+    td {
+      padding: 3.5px 5px;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.18);
+      line-height: 1.22;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.first-place td {
+      background: rgba(184, 13, 61, 0.12);
+      font-weight: 700;
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: var(--gazzetta-ink);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .paper-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 2px solid var(--gazzetta-ink);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gazzetta-muted);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        background-color: var(--gazzetta-pink) !important;
+        width: 210mm;
+        height: 297mm;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .paper {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 10mm 12mm;
+        box-shadow: none;
+        border: none;
+        background-color: var(--gazzetta-pink) !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .paper {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 12px;
+        border: none;
+      }
+
+      .grid-main, .tables-section {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-title {
+        font-size: 32px;
+      }
+
+      .hero-headline {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="btn-stampa" onclick="window.print()">Stampa</button>
+  </div>
+
+  <main class="paper">
+    <header class="masthead">
+      <div class="masthead-subtop">
+        <span>Lega Fantabagarospi 2027</span>
+        <span>2ª Giornata</span>
+        <span>Venerdì 5 Maggio 2027</span>
+      </div>
+      <div class="logo-title">La Gazzetta <span>dei Bagarospi</span></div>
+      <div class="masthead-tagline">Il quotidiano rosa che non fa sconti a nessuno, nemmeno a chi scende in campo senza portiere</div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-kicker">Miracolo in trasferta · Senza portiere e senza vergogna</div>
+      <h1 class="hero-headline">Real Bosco: la favola continua!</h1>
+      <p class="hero-lead">
+        Confermato il miracolo! <strong>FC REAL BOSCO</strong> (72) sbanca il campo di <strong>FC VINCI TU</strong> (66.5) per <strong>2-1</strong> pur scendendo in campo <strong>senza schierare il portiere</strong>. Il Real Bosco stupisce tutti, vince ancora e vola a 6 punti: a Vinci Tu resta solo l'amaro in bocca per aver perso contro una porta sguarnita.
+      </p>
+    </section>
+
+    <div class="grid-main">
+      <div class="col-left">
+        <article class="article-card">
+          <span class="article-tag">Vetta a Punteggio Pieno</span>
+          <h2 class="article-title">IsoTeam e Mignottingham a 6 punti, Myron già in crisi nera</h2>
+          <p class="article-body">
+            I campioni in carica di <strong>IsoTeam F.C.</strong> (77) battono <strong>Ci sto ancora pensando anche q...</strong> (69) per <strong>3-1</strong>, mentre <strong>Mignottingham Forest</strong> (76.5) liquida <strong>F.C. MYRON</strong> (66) sempre per <strong>3-1</strong>: entrambe non mollano la vetta e salgono a <strong>6 punti</strong>. Disastro totale per <strong>F.C. MYRON</strong>, ultimo a 0 punti e con differenza reti -12: l'inizio più horror della lega.
+          </p>
+        </article>
+
+        <article class="article-card">
+          <span class="article-tag">Gol a Grappoli · 3-3</span>
+          <h2 class="article-title">Malen1Problema: finalmente punti e gol contro Scarsenal!</h2>
+          <p class="article-body">
+            Dopo la crisi d'esordio, il gol del pupillo <strong>Malen</strong> regala a <strong>MALEN1PROBLEMA</strong> (80.5) un pareggio prezioso e rocambolesco per <strong>3-3</strong> in casa di <strong>SCARSENAL</strong> (76.5). Un punto sudatissimo che muove la classifica di Malen1Problema e tiene Scarsenal a quota 4, appena dietro al trio di testa.
+          </p>
+        </article>
+
+        <article class="article-card">
+          <span class="article-tag">Zona Bassifondi</span>
+          <h2 class="article-title">Porcoacciso corsaro a Fedeli al CC: 3-0 senza appello</h2>
+          <p class="article-body">
+            <strong>FC PORCOACCISO</strong> (77) espugna il campo di <strong>Fedeli al CC</strong> (64.5) con un netto <strong>3-0</strong> che vale il primo successo stagionale e 3 punti in cascina. Per <strong>Fedeli al CC</strong> resta un solo punto in due giornate e tanta polvere da mandare giù.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-right">
+        <article class="callout-box">
+          <span class="article-tag">Sbadiglio Generale · 0-0</span>
+          <h2 class="article-title">Vergognoso 0-0: meglio il lancio del cuscino</h2>
+          <p class="article-body">
+            Noia mortale tra <strong>FC Schifo al Cazzo</strong> (62.5) e <strong>SSC E FRIARIELL</strong> (63.5): finisce <strong>0-0</strong> tra sbadigli, cross sbilenco e zero emozioni. Meglio andare a vedere la <em>Gara Internazionale di Lancio del Cuscino</em>: almeno lì qualcuno vola. Un punto a testa e notte fonda.
+          </p>
+        </article>
+
+        <article class="article-card">
+          <span class="article-tag">Radiografia · 2ª Giornata</span>
+          <h2 class="article-title">Totali e paradossi del secondo turno</h2>
+          <p class="article-body">
+            <strong>IsoTeam F.C.</strong> comanda la classifica (6 pt) e il totale punti stagionale (<strong>163.5</strong>), davanti a <strong>SCARSENAL</strong> (159.5) e <strong>Mignottingham Forest</strong> (153). <strong>FC Schifo al Cazzo</strong> resta fanalino di coda nei totali con <strong>126</strong> punti, nonostante l'1 in classifica.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <section class="tables-section">
+      <div class="table-box">
+        <h2 class="table-heading">Risultati 2ª Giornata <span>6 Match</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Match</th>
+              <th class="center">Esito</th>
+              <th class="num">FantaPt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mignottingham Forest</strong> vs F.C. MYRON</td>
+              <td class="center"><span class="score-pill">3 - 1</span></td>
+              <td class="num">76.5 - 66</td>
+            </tr>
+            <tr>
+              <td><strong>IsoTeam F.C.</strong> vs Ci sto ancora pensando anche q...</td>
+              <td class="center"><span class="score-pill">3 - 1</span></td>
+              <td class="num">77 - 69</td>
+            </tr>
+            <tr>
+              <td>FC VINCI TU vs <strong>FC REAL BOSCO</strong></td>
+              <td class="center"><span class="score-pill">1 - 2</span></td>
+              <td class="num">66.5 - 72</td>
+            </tr>
+            <tr>
+              <td>FC Schifo al Cazzo vs SSC E FRIARIELL</td>
+              <td class="center"><span class="score-pill">0 - 0</span></td>
+              <td class="num">62.5 - 63.5</td>
+            </tr>
+            <tr>
+              <td>Fedeli al CC vs <strong>FC PORCOACCISO</strong></td>
+              <td class="center"><span class="score-pill">0 - 3</span></td>
+              <td class="num">64.5 - 77</td>
+            </tr>
+            <tr>
+              <td>SCARSENAL vs MALEN1PROBLEMA</td>
+              <td class="center"><span class="score-pill">3 - 3</span></td>
+              <td class="num">76.5 - 80.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-box">
+        <h2 class="table-heading">Classifica <span>Dopo la Giornata 2</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Squadra</th>
+              <th class="center">P</th>
+              <th class="center">GF</th>
+              <th class="center">GS</th>
+              <th class="center">DR</th>
+              <th class="center">PT</th>
+              <th class="num">PT TOT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="first-place">
+              <td>1</td>
+              <td>IsoTeam F.C.</td>
+              <td class="center">2</td>
+              <td class="center">6</td>
+              <td class="center">3</td>
+              <td class="center">9</td>
+              <td class="center">6</td>
+              <td class="num">163.5</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Mignottingham Forest</td>
+              <td class="center">2</td>
+              <td class="center">6</td>
+              <td class="center">3</td>
+              <td class="center">13</td>
+              <td class="center">6</td>
+              <td class="num">153</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>FC REAL BOSCO</td>
+              <td class="center">2</td>
+              <td class="center">6</td>
+              <td class="center">3</td>
+              <td class="center">13</td>
+              <td class="center">6</td>
+              <td class="num">146</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>SCARSENAL</td>
+              <td class="center">2</td>
+              <td class="center">4</td>
+              <td class="center">5</td>
+              <td class="center">13</td>
+              <td class="center">4</td>
+              <td class="num">159.5</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>FC PORCOACCISO</td>
+              <td class="center">2</td>
+              <td class="center">3</td>
+              <td class="center">5</td>
+              <td class="center">2</td>
+              <td class="center">3</td>
+              <td class="num">148.5</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>FC VINCI TU</td>
+              <td class="center">2</td>
+              <td class="center">3</td>
+              <td class="center">5</td>
+              <td class="center">0</td>
+              <td class="center">3</td>
+              <td class="num">140</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>SSC E FRIARIELL</td>
+              <td class="center">2</td>
+              <td class="center">2</td>
+              <td class="center">2</td>
+              <td class="center">-2</td>
+              <td class="center">2</td>
+              <td class="num">135.5</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>MALEN1PROBLEMA</td>
+              <td class="center">2</td>
+              <td class="center">1</td>
+              <td class="center">2</td>
+              <td class="center">-3</td>
+              <td class="center">1</td>
+              <td class="num">149</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>FC Schifo al Cazzo</td>
+              <td class="center">2</td>
+              <td class="center">1</td>
+              <td class="center">3</td>
+              <td class="center">-1</td>
+              <td class="center">1</td>
+              <td class="num">126</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Fedeli al CC</td>
+              <td class="center">2</td>
+              <td class="center">1</td>
+              <td class="center">3</td>
+              <td class="center">-3</td>
+              <td class="center">1</td>
+              <td class="num">140</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Ci sto ancora pensando anche q...</td>
+              <td class="center">2</td>
+              <td class="center">0</td>
+              <td class="center">3</td>
+              <td class="center">-10</td>
+              <td class="center">0</td>
+              <td class="num">140.5</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>F.C. MYRON</td>
+              <td class="center">2</td>
+              <td class="center">0</td>
+              <td class="center">0</td>
+              <td class="center">-12</td>
+              <td class="center">0</td>
+              <td class="num">136.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="paper-footer">
+      <span>La Gazzetta dei Bagarospi · Fantabagarospi 2027</span>
+      <span>Redazione: Zero Pietà, Massima Ironia</span>
+    </footer>
+  </main>
+</body>
+</html>

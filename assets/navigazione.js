@@ -116,8 +116,8 @@
       setTimeout(() => { copy.textContent = '📋 Copia link'; }, 2200);
     }
   });
-   // Nasconde il pulsante STAMPA nei giornali
+   // Rimuove la barra STAMPA dai giornali
 document.querySelectorAll('.toolbar, .btn-stampa').forEach(el => {
-  el.style.display = 'none';
+    el.remove();
 });
 })();

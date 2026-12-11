@@ -47,27 +47,6 @@
       border-bottom: 2px solid var(--gazzetta-ink);
     }
 
-    .btn-stampa {
-      appearance: none;
-      border: 2px solid #ffffff;
-      background: var(--gazzetta-accent);
-      color: #ffffff;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 8px 18px;
-      cursor: pointer;
-      border-radius: 3px;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .btn-stampa:hover {
-      background: #8f082e;
-      transform: translateY(-1px);
-    }
-
     .paper {
       width: 210mm;
       min-height: 297mm;
@@ -277,9 +256,6 @@
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <button type="button" class="btn-stampa" onclick="window.print()">Stampa</button>
-  </div>
 
   <main class="paper">
     <header class="masthead">

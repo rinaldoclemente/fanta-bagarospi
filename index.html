@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Gazzetta dei Bagarospi - Fantabagarospi</title>
+  <title>La Gazzetta dei Bagarospi - Edicola &amp; Fantabagarospi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
@@ -41,41 +41,12 @@
       top: 0;
       z-index: 100;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
       padding: 10px 20px;
       background: rgba(20, 20, 20, 0.92);
       backdrop-filter: blur(6px);
       border-bottom: 2px solid var(--gazzetta-ink);
-    }
-
-    .toolbar-nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .nav-chip {
-      display: inline-block;
-      padding: 4px 8px;
-      background: rgba(255, 250, 252, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 2px;
-      font-family: 'Oswald', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .nav-chip:hover {
-      background: var(--gazzetta-accent);
-      border-color: #ffffff;
     }
 
     .btn-stampa {
@@ -156,6 +127,52 @@
       margin-top: 3px;
     }
 
+    .edicola-bar {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .edicola-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edicola-label {
+      color: var(--gazzetta-accent);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--gazzetta-ink);
+      background: #ffffff;
+      color: var(--gazzetta-ink);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--gazzetta-ink);
+      color: #ffffff;
+    }
+
     .hero-banner {
       background: var(--gazzetta-ink);
       color: #fff6f9;
@@ -213,73 +230,6 @@
       border: 2px solid var(--gazzetta-ink);
       border-top: 4px solid var(--gazzetta-accent);
       padding: 8px 10px;
-    }
-
-    .bg-share-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-bottom: 5px;
-      margin-bottom: 6px;
-      border-bottom: 1px dashed rgba(20, 20, 20, 0.28);
-      font-family: 'Oswald', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    .bg-back-link {
-      color: var(--gazzetta-ink);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .bg-back-link:hover {
-      color: var(--gazzetta-accent);
-      text-decoration: underline;
-    }
-
-    .bg-share-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .bg-btn {
-      appearance: none;
-      border: 1px solid var(--gazzetta-ink);
-      background: #ffffff;
-      color: var(--gazzetta-ink);
-      font-family: 'Oswald', sans-serif;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 2px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      line-height: 1.2;
-    }
-
-    .bg-btn:hover {
-      background: var(--gazzetta-ink);
-      color: #ffffff;
-    }
-
-    .bg-btn-wa {
-      background: #128c7e;
-      border-color: #0b5e54;
-      color: #ffffff;
-    }
-
-    .bg-btn-wa:hover {
-      background: #0b5e54;
-      color: #ffffff;
     }
 
     .article-tag {
@@ -427,7 +377,7 @@
         height: 297mm;
       }
 
-      .toolbar, .bg-share-bar {
+      .toolbar, .edicola-bar {
         display: none !important;
       }
 
@@ -465,78 +415,81 @@
     }
   </style>
 </head>
-<body id="top" data-share-type="giornata" data-share-subject="12">
+<body id="top">
   <div class="toolbar">
-    <div class="toolbar-nav">
-      <a class="nav-chip" href="#/giornali/giornata-2.html" data-route="giornali/giornata-2.html" data-type="giornata" data-subject="2">Giornata 2</a>
-      <a class="nav-chip" href="#/giornali/giornata-3.html" data-route="giornali/giornata-3.html" data-type="giornata" data-subject="3">Giornata 3</a>
-      <a class="nav-chip" href="#/giornali/giornata-4.html" data-route="giornali/giornata-4.html" data-type="giornata" data-subject="4">Giornata 4</a>
-      <a class="nav-chip" href="#/giornali/giornata-5.html" data-route="giornali/giornata-5.html" data-type="giornata" data-subject="5">Giornata 5</a>
-      <a class="nav-chip" href="#/giornali/giornata-12.html" data-route="giornali/giornata-12.html" data-type="giornata" data-subject="12">Giornata 12</a>
-    </div>
     <button type="button" class="btn-stampa" onclick="window.print()">Stampa</button>
   </div>
 
   <main class="paper">
     <header class="masthead">
       <div class="masthead-subtop">
-        <span>Bagarospi 2027</span>
-        <span>12ª di Lega · 14ª di Serie A</span>
-        <span>Edizione Senza Pietà</span>
+        <span>Lega Fantabagarospi</span>
+        <span>Edicola Ufficiale</span>
+        <span>Zero Pietà · Massima Ironia</span>
       </div>
       <div class="logo-title">La Gazzetta <span>dei Bagarospi</span></div>
-      <div class="masthead-tagline">Il quotidiano rosa che non fa sconti a nessuno, nemmeno a chi ha 27.000 assist e zero vergogna</div>
+      <div class="masthead-tagline">Il quotidiano rosa che non fa sconti a nessuno, nemmeno a chi crede di aver già vinto il torneo</div>
     </header>
 
+    <nav class="edicola-bar" aria-label="Archivio giornate e interviste">
+      <div class="edicola-row">
+        <span class="edicola-label">Giornali:</span>
+        <a class="nav-pill" data-nav-url="giornali/giornata-2.html" data-share-type="giornata" data-share-subject="2" href="giornali/giornata-2.html">Giornata 2</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-3.html" data-share-type="giornata" data-share-subject="3" href="giornali/giornata-3.html">Giornata 3</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-4.html" data-share-type="giornata" data-share-subject="4" href="giornali/giornata-4.html">Giornata 4</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-5.html" data-share-type="giornata" data-share-subject="5" href="giornali/giornata-5.html">Giornata 5</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-11.html" data-share-type="giornata" data-share-subject="11" href="giornali/giornata-11.html">Giornata 11</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12" href="giornali/giornata-12.html">Giornata 12</a>
+      </div>
+      <div class="edicola-row">
+        <span class="edicola-label">Interviste:</span>
+        <a class="nav-pill" data-nav-url="interviste/cipicchia.html" data-share-type="intervista" data-share-subject="AC Cipicchia" href="interviste/cipicchia.html">Pres. AC Cipicchia</a>
+        <a class="nav-pill" data-nav-url="interviste/mignottingham.html" data-share-type="intervista" data-share-subject="Mignottingham Forest" href="interviste/mignottingham.html">Pres. Mignottingham</a>
+        <a class="nav-pill" data-nav-url="interviste/scarsenal.html" data-share-type="intervista" data-share-subject="SCARSENAL" href="interviste/scarsenal.html">Pres. SCARSENAL</a>
+      </div>
+    </nav>
+
     <section class="hero-banner">
-      <div class="hero-kicker">Nuova Capolista · Scarsenal in apnea</div>
-      <h1 class="hero-headline">Ac Cipicchia riprende la vetta grazie all'infermabile Varela, Scarsenal dimentica come si vince!</h1>
+      <div class="hero-kicker">Archivio &amp; Dispacci di Lega</div>
+      <h1 class="hero-headline">Benvenuti nell'edicola rosa dei Bagarospi: qui nessuno fa sconti!</h1>
       <p class="hero-lead">
-        <strong>AC Cipicchia</strong> (77) espugna il campo di <strong>SCARSENAL</strong> (63.5) con un perentorio <strong>3-0</strong> trascinato da un <strong>Varela</strong> infermabile e si riprende il primo posto a <strong>24 punti</strong>. Intanto <strong>Scarsenal</strong> affonda al 9° posto (15 pt) e sembra essersi scordato come si portano a casa i tre punti.
+        Da questa pagina puoi raggiungere le edizioni in <strong>giornali/</strong> e i botta-e-risposta in <strong>interviste/</strong>, aggiornando l'URL in alto e condividendo il link diretto su WhatsApp con il messaggio dedicato.
       </p>
     </section>
 
     <div class="grid-main">
       <div class="col-left">
-        <article class="article-card" id="art-vetta" data-hash="#/giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12">
-          <span class="article-tag">Controsorpasso · 2-2</span>
-          <h2 class="article-title">Mignottingham beffato nel finale, con "LVI" si riprende la capolista</h2>
+        <article class="article-card" id="dispaccio-giornali" data-url="giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12">
+          <span class="article-tag">Archivio Giornali · Giornata 12</span>
+          <h2 class="article-title">Ultima edizione: Cipicchia in vetta, Scarsenal smemorato</h2>
           <p class="article-body">
-            <strong>Mignottingham Forest</strong> (75) non riesce a chiuderla nel finale contro <strong>FC PORCOACCISO</strong> (71.5) e si fa riprendere sul <strong>2-2</strong>, cedendo così il trono a Cipicchia e scendendo al secondo posto (23 pt). Epilogo clamoroso: Porcoacciso spreca pure un rigore con <strong>McTominay</strong>, ma i gol di <strong>Waltemate</strong> e del <strong>Duce Floriano Mussolini</strong> riacciuffano la capolista. Si sa: quando c'è <em>"LVI"</em>, certi ribaltoni arrivano puntuali.
+            Sfoglia le pagine d'archivio nella cartella <strong>giornali/</strong>: dai miracoli senza portiere ai 27.000 assist, fino al controsorpasso in vetta firmato Varela e ai rigori parati da Skorupski.
           </p>
         </article>
 
-        <article class="article-card" id="art-europa" data-hash="#/giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12">
-          <span class="article-tag">Zona Europa · 2-2</span>
-          <h2 class="article-title">IsoTeam e F.C. Myron, pari e patta tra Pellegrino e Krstović</h2>
+        <article class="article-card" id="dispaccio-regolamento" data-url="#dispaccio-regolamento" data-share-type="giornata" data-share-subject="Corrente">
+          <span class="article-tag">Vita di Lega · Senza Pietà</span>
+          <h2 class="article-title">I punti totali fanno ridere, conta solo la classifica</h2>
           <p class="article-body">
-            Pioggia di gol ma nessun vincitore tra <strong>IsoTeam F.C.</strong> (72) e <strong>F.C. MYRON</strong> (73): finisce <strong>2-2</strong> con <strong>Pellegrino</strong> da una parte e <strong>Krstović</strong> dall'altra. Un punto a testa che tiene viva la corsa verso la zona Europa (IsoTeam è 4° a 19 pt, Myron 6° a 17 pt con 931.5 totali) senza far male a nessuno.
-          </p>
-        </article>
-
-        <article class="article-card" id="art-salvezza" data-hash="#/giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12">
-          <span class="article-tag">Colpo Salvezza · 3-2</span>
-          <h2 class="article-title">FC Schifo al Cazzo esce dall'ultimo posto: Skorupski para tutto, Real Bosco ko</h2>
-          <p class="article-body">
-            Torna a sorridere <strong>FC Schifo al Cazzo</strong> (76.5), che batte <strong>FC REAL BOSCO</strong> (75.5) per <strong>3-2</strong> e abbandona finalmente l'ultimo posto della classifica (11° a 12 pt). Protagonista assoluto <strong>Skorupski</strong>, che respinge i rigori di un'armata pesante come <strong>Pio Esposito</strong> e <strong>Thuram</strong> e regala una domenica d'oro ai suoi tifosi.
+            Ogni settimana c'è chi rivendica la supremazia morale per i punti totali mentre la classifica lo guarda dall'alto. Qui la redazione non fa sconti e fotografa la realtà nuda e cruda del campo.
           </p>
         </article>
       </div>
 
       <div class="col-right">
-        <article class="callout-box" id="art-assist" data-hash="#/giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12">
-          <span class="article-tag">Pioggia di Assist · 3-0</span>
-          <h2 class="article-title">Fedeli al CC, 27.000 assist e Friariell affonda all'ultimo posto!</h2>
+        <article class="interview-box" id="intervista-presidente-cipicchia" data-url="interviste/cipicchia.html" data-share-type="intervista" data-share-subject="AC Cipicchia">
+          <span class="article-tag">Rubrica Interviste · Presidenza</span>
+          <h2 class="article-title">Il presidente di AC Cipicchia: "Varela non si ferma, la vetta è nostra"</h2>
           <p class="article-body">
-            Partita dettata dagli assist tra <strong>Fedeli al CC</strong> (77) e <strong>SSC E FRIARIELL</strong> (58): su 11 giocatori in campo sembrava ci fossero <strong>27.000 assist</strong>, con un netto <strong>3-0</strong> che stende Friariell e lo fa precipitare all'<strong>ultimo posto in classifica</strong> (12° a 10 pt, peggior totale a 812.5). Se i passaggi smarcanti fossero monete, oggi Fedeli al CC comprerebbe l'intera lega; per Friariell, invece, l'ultimo posto è l'unico traguardo raggiunto con costanza disarmante.
+            Dalla cartella <strong>interviste/</strong> arrivano le dichiarazioni a caldo dei presidenti dopo sorpassi, rigori sbagliati e crolli improvvisi. Clicca su WhatsApp per lanciare la discussione nel gruppo.
           </p>
         </article>
 
-        <article class="interview-box" id="int-cipicchia" data-hash="#/interviste/cipicchia.html" data-share-type="intervista" data-share-subject="AC Cipicchia">
-          <span class="article-tag">Intervista · Presidenza</span>
-          <h2 class="article-title">Il presidente di AC Cipicchia: "Vinci Tu e Njie Capit' Nient' senza pallone"</h2>
+        <article class="callout-box" id="nota-redazione" data-url="#nota-redazione" data-share-type="giornata" data-share-subject="Bagarospi">
+          <span class="article-tag">Nota Tecnica · Redazione</span>
+          <h2 class="article-title">URL in alto e condivisione rapida</h2>
           <p class="article-body">
-            Solito pareggio — stavolta a reti bianche (<strong>0-0</strong>) — tra <strong>FC VINCI TU</strong> (61.5) e <strong>Njie Capit' Nient'</strong> (64.5): sembrava giocata <strong>senza pallone</strong>, perché nessuna delle due sapeva cosa fare e la porta non è mai stata vista. Ciliegina sull'amaro: il fenomeno <strong>Malen</strong> di Njie Capit' Nient' ha sbagliato anche un rigore.
+            Usa i pulsanti in alto a ogni riquadro per tornare a <strong>&lt;- fanta bagarospi</strong>, aggiornare e copiare l'URL oppure inviare subito il link su WhatsApp.
           </p>
         </article>
       </div>
@@ -544,146 +497,52 @@
 
     <section class="tables-section">
       <div class="table-box">
-        <h2 class="table-heading">Risultati 12ª Giornata <span>14ª Serie A</span></h2>
+        <h2 class="table-heading">Cartelle del Sito <span>Struttura</span></h2>
         <table>
           <thead>
             <tr>
-              <th>Match</th>
-              <th class="center">Esito</th>
-              <th class="num">FantaPt</th>
+              <th>Percorso</th>
+              <th class="center">Tipo</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Mignottingham Forest vs FC PORCOACCISO</td>
-              <td class="center"><span class="score-pill">2 - 2</span></td>
-              <td class="num">75 - 71.5</td>
+              <td><strong>index.html</strong></td>
+              <td class="center"><span class="score-pill">Home</span></td>
             </tr>
             <tr>
-              <td>IsoTeam F.C. vs F.C. MYRON</td>
-              <td class="center"><span class="score-pill">2 - 2</span></td>
-              <td class="num">72 - 73</td>
+              <td><strong>giornali/*.html</strong></td>
+              <td class="center"><span class="score-pill">Giornate</span></td>
             </tr>
             <tr>
-              <td>FC VINCI TU vs Njie Capit' Nient'</td>
-              <td class="center"><span class="score-pill">0 - 0</span></td>
-              <td class="num">61.5 - 64.5</td>
+              <td><strong>interviste/*.html</strong></td>
+              <td class="center"><span class="score-pill">Interviste</span></td>
             </tr>
             <tr>
-              <td>SCARSENAL vs <strong>AC Cipicchia</strong></td>
-              <td class="center"><span class="score-pill">0 - 3</span></td>
-              <td class="num">63.5 - 77</td>
-            </tr>
-            <tr>
-              <td><strong>Fedeli al CC</strong> vs SSC E FRIARIELL</td>
-              <td class="center"><span class="score-pill">3 - 0</span></td>
-              <td class="num">77 - 58</td>
-            </tr>
-            <tr>
-              <td><strong>FC Schifo al Cazzo</strong> vs FC REAL BOSCO</td>
-              <td class="center"><span class="score-pill">3 - 2</span></td>
-              <td class="num">76.5 - 75.5</td>
+              <td><strong>bagarospi-nav.js</strong></td>
+              <td class="center"><span class="score-pill">Script</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="table-box">
-        <h2 class="table-heading">Classifica Generale <span>Dopo 12 Turni</span></h2>
+        <h2 class="table-heading">Messaggi WhatsApp <span>Automatici</span></h2>
         <table>
           <thead>
             <tr>
-              <th>#</th>
-              <th>Squadra</th>
-              <th class="center">G</th>
-              <th class="num">Pt</th>
-              <th class="num">Pt Totali</th>
+              <th>Contenuto</th>
+              <th class="num">Testo Generato</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="first-place">
-              <td>1</td>
-              <td>AC Cipicchia</td>
-              <td class="center">12</td>
-              <td class="num">24</td>
-              <td class="num">897</td>
+            <tr>
+              <td>Pagina di giornale</td>
+              <td class="num">Leggi la pagina di giornale della giornata X</td>
             </tr>
             <tr>
-              <td>2</td>
-              <td>Mignottingham Forest</td>
-              <td class="center">12</td>
-              <td class="num">23</td>
-              <td class="num">858.5</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>FC PORCOACCISO</td>
-              <td class="center">12</td>
-              <td class="num">20</td>
-              <td class="num">868.5</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>IsoTeam F.C.</td>
-              <td class="center">12</td>
-              <td class="num">19</td>
-              <td class="num">894</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>FC REAL BOSCO</td>
-              <td class="center">12</td>
-              <td class="num">19</td>
-              <td class="num">852</td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>F.C. MYRON</td>
-              <td class="center">12</td>
-              <td class="num">17</td>
-              <td class="num">931.5</td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>FC VINCI TU</td>
-              <td class="center">12</td>
-              <td class="num">16</td>
-              <td class="num">838.5</td>
-            </tr>
-            <tr>
-              <td>8</td>
-              <td>Fedeli al CC</td>
-              <td class="center">12</td>
-              <td class="num">16</td>
-              <td class="num">878</td>
-            </tr>
-            <tr>
-              <td>9</td>
-              <td>SCARSENAL</td>
-              <td class="center">12</td>
-              <td class="num">15</td>
-              <td class="num">873</td>
-            </tr>
-            <tr>
-              <td>10</td>
-              <td>Njie Capit' Nient'</td>
-              <td class="center">12</td>
-              <td class="num">12</td>
-              <td class="num">910.5</td>
-            </tr>
-            <tr>
-              <td>11</td>
-              <td>FC Schifo al Cazzo</td>
-              <td class="center">12</td>
-              <td class="num">12</td>
-              <td class="num">861</td>
-            </tr>
-            <tr>
-              <td>12</td>
-              <td>SSC E FRIARIELL</td>
-              <td class="center">12</td>
-              <td class="num">10</td>
-              <td class="num">812.5</td>
+              <td>Intervista presidente</td>
+              <td class="num">Leggi l'intervista del presidente di X</td>
             </tr>
           </tbody>
         </table>
@@ -691,91 +550,187 @@
     </section>
 
     <footer class="paper-footer">
-      <span>La Gazzetta dei Bagarospi · Bagarospi 2027</span>
+      <span>La Gazzetta dei Bagarospi · Fantabagarospi</span>
       <span>Redazione: Zero Pietà, Massima Ironia</span>
     </footer>
   </main>
 
   <script>
     (function () {
-      const BASE_URL = window.location.href.split("#")[0];
+      const BASE_SITE_URL = "";
+      const BACK_LABEL = "<- fanta bagarospi";
+      const HOME_URL = "#top";
 
-      function buildShareUrl(hashPath) {
-        if (!hashPath) return window.location.href;
-        const cleanHash = hashPath.startsWith("#") ? hashPath : `#${hashPath}`;
-        return `${BASE_URL}${cleanHash}`;
+      const style = document.createElement("style");
+      style.textContent = `
+        .bg-share-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding-bottom: 5px;
+          margin-bottom: 7px;
+          border-bottom: 1px dashed rgba(20, 20, 20, 0.3);
+          font-family: 'Oswald', sans-serif;
+          font-size: 10px;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+        }
+
+        .bg-back {
+          color: #141414;
+          text-decoration: none;
+          font-weight: 700;
+        }
+
+        .bg-back:hover {
+          color: #b80d3d;
+          text-decoration: underline;
+        }
+
+        .bg-share-actions {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+
+        .bg-btn {
+          appearance: none;
+          border: 1px solid #141414;
+          background: #ffffff;
+          color: #141414;
+          font-family: 'Oswald', sans-serif;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+          padding: 2px 7px;
+          border-radius: 2px;
+          cursor: pointer;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          line-height: 1.25;
+        }
+
+        .bg-btn:hover {
+          background: #141414;
+          color: #ffffff;
+        }
+
+        .bg-btn-wa {
+          background: #128c7e;
+          border-color: #0b5e54;
+          color: #ffffff;
+        }
+
+        .bg-btn-wa:hover {
+          background: #0b5e54;
+          color: #ffffff;
+        }
+
+        @media print {
+          .bg-share-bar {
+            display: none !important;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+
+      function getRootDirectoryUrl() {
+        if (BASE_SITE_URL) {
+          return BASE_SITE_URL.replace(/\/+$/, "") + "/";
+        }
+        const loc = window.location;
+        let path = loc.pathname;
+        // Se siamo dentro /giornali/ o /interviste/, risale alla cartella principale
+        path = path.replace(/\/(giornali|interviste)\/[^/]*$/i, "/");
+        if (!path.endsWith("/")) {
+          path = path.replace(/[^/]*$/, "");
+        }
+        return `${loc.origin}${path}`;
       }
 
-      function buildMessage(type, subject, fullUrl) {
-        if ((type || "").toLowerCase() === "intervista") {
-          return `Leggi l'intervista del presidente di ${subject || "X"}: ${fullUrl}`;
+      function buildTargetUrl(rawTarget) {
+        const root = getRootDirectoryUrl();
+        const currentClean = window.location.href.split("#")[0];
+        if (!rawTarget) return currentClean;
+        if (rawTarget.startsWith("http")) return rawTarget;
+        if (rawTarget.startsWith("#")) return `${currentClean}${rawTarget}`;
+        return `${root}${rawTarget.replace(/^\/+/, "")}`;
+      }
+
+      function updateBrowserUrl(url, title) {
+        if (title) document.title = title;
+        try {
+          if (window.location.protocol !== "file:") {
+            window.history.pushState({ url, title }, title || "", url);
+          } else if (url.includes("#")) {
+            window.location.hash = url.slice(url.indexOf("#"));
+          }
+        } catch (_) {}
+      }
+
+      function buildWhatsAppMessage(el, url) {
+        const type = (el.getAttribute("data-share-type") || "").toLowerCase();
+        const subject = el.getAttribute("data-share-subject") || "X";
+
+        if (type === "intervista") {
+          return `Leggi l'intervista del presidente di ${subject}: ${url}`;
         }
-        return `Leggi la pagina di giornale della giornata ${subject || "X"}: ${fullUrl}`;
+        if (type === "giornata" || type === "pagina") {
+          return `Leggi la pagina di giornale della giornata ${subject}: ${url}`;
+        }
+        return `Leggi su La Gazzetta dei Bagarospi: ${url}`;
       }
 
       async function copyText(text) {
         try {
           await navigator.clipboard.writeText(text);
         } catch (_) {
-          const temp = document.createElement("input");
-          temp.value = text;
-          document.body.appendChild(temp);
-          temp.select();
+          const input = document.createElement("input");
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
           document.execCommand("copy");
-          document.body.removeChild(temp);
+          document.body.removeChild(input);
         }
       }
 
-      // Aggiorna l'URL in alto quando si clicca un link di giornata o intervista
-      document.querySelectorAll("[data-route]").forEach((link) => {
-        link.addEventListener("click", (e) => {
-          e.preventDefault();
-          const route = link.getAttribute("data-route");
-          const targetHash = `#/${route.replace(/^\/+/, "")}`;
-          window.location.hash = targetHash;
-          // Se il file esiste davvero sul repo, lo apre; altrimenti resta sulla pagina corrente senza 404
-          fetch(route, { method: "HEAD" })
-            .then((res) => {
-              if (res.ok) window.location.href = route;
-            })
-            .catch(() => {});
-        });
-      });
-
-      // Aggiunge la barra sopra ogni articolo / intervista senza alterare il layout
-      document.querySelectorAll(".article-card, .callout-box, .interview-box").forEach((box) => {
+      function mountBar(box, idx) {
         if (box.querySelector(".bg-share-bar")) return;
 
-        const hashPath = box.getAttribute("data-hash") || "#/giornali/giornata-12.html";
-        const type = box.getAttribute("data-share-type") || "giornata";
-        const subject = box.getAttribute("data-share-subject") || "12";
-        const fullUrl = buildShareUrl(hashPath);
-        const waMessage = buildMessage(type, subject, fullUrl);
+        const rawTarget = box.getAttribute("data-url") || (box.id ? `#${box.id}` : `#blocco-${idx + 1}`);
+        const shareUrl = buildTargetUrl(rawTarget);
+        const waText = buildWhatsAppMessage(box, shareUrl);
 
         const bar = document.createElement("div");
         bar.className = "bg-share-bar";
 
         const backLink = document.createElement("a");
-        backLink.className = "bg-back-link";
-        backLink.href = "#top";
-        backLink.textContent = "<- fanta bagarospi";
+        backLink.className = "bg-back";
+        backLink.href = HOME_URL;
+        backLink.textContent = BACK_LABEL;
         backLink.addEventListener("click", () => {
-          window.location.hash = "#top";
+          updateBrowserUrl(buildTargetUrl("#top"), document.title);
         });
 
         const actions = document.createElement("div");
         actions.className = "bg-share-actions";
 
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "bg-btn";
-        copyBtn.textContent = "Copia URL";
-        copyBtn.addEventListener("click", async () => {
-          window.location.hash = hashPath;
-          await copyText(buildShareUrl(hashPath));
-          const old = copyBtn.textContent;
-          copyBtn.textContent = "Copiato!";
-          setTimeout(() => { copyBtn.textContent = old; }, 1500);
+        const urlBtn = document.createElement("button");
+        urlBtn.type = "button";
+        urlBtn.className = "bg-btn";
+        urlBtn.textContent = "Cambia / Copia URL";
+        urlBtn.addEventListener("click", async () => {
+          updateBrowserUrl(shareUrl, document.title);
+          await copyText(shareUrl);
+          const prev = urlBtn.textContent;
+          urlBtn.textContent = "URL aggiornato e copiato!";
+          setTimeout(() => {
+            urlBtn.textContent = prev;
+          }, 1600);
         });
 
         const waLink = document.createElement("a");
@@ -783,17 +738,29 @@
         waLink.target = "_blank";
         waLink.rel = "noopener noreferrer";
         waLink.textContent = "WhatsApp";
-        waLink.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+        waLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
         waLink.addEventListener("click", () => {
-          window.location.hash = hashPath;
+          updateBrowserUrl(shareUrl, document.title);
         });
 
-        actions.appendChild(copyBtn);
+        actions.appendChild(urlBtn);
         actions.appendChild(waLink);
         bar.appendChild(backLink);
         bar.appendChild(actions);
+
         box.prepend(bar);
+      }
+
+      // Aggiorna l'URL anche quando clicchi sui link in alto della barra edicola
+      document.querySelectorAll(".nav-pill[data-nav-url]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetUrl = buildTargetUrl(pill.getAttribute("data-nav-url"));
+          updateBrowserUrl(targetUrl, document.title);
+        });
       });
+
+      const blocks = document.querySelectorAll(".article-card, .callout-box, .interview-box");
+      blocks.forEach((box, idx) => mountBar(box, idx));
     })();
   </script>
 </body>

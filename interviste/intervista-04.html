@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FantaBagarospi - Intervista a FC Porcoacciso</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@600;700&display=swap');
+
+    :root {
+      --bg-page: #f4f4f0;
+      --card-bg: #ffffff;
+      --primary: #111827;
+      --accent: #e11d48; /* Rosso cartellino */
+      --highlight-bg: #fef9c3; /* Giallo ammonizione */
+      --highlight-border: #eab308;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .interview-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: 8px 8px 0px var(--primary);
+      overflow: hidden;
+    }
+
+    /* Header dell'intervista */
+    .interview-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .interview-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .interview-subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      font-style: italic;
+    }
+
+    /* Corpo Q&A */
+    .interview-body {
+      padding: 32px;
+    }
+
+    .qa-block {
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 2px dashed #e5e7eb;
+    }
+
+    .qa-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .question-tag {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-text {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* Risposta Presidente */
+    .answer-box {
+      background-color: #f9fafb;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    /* Frecciatina / Commento pungente */
+    .roast-box {
+      background-color: var(--highlight-bg);
+      border: 2px solid var(--highlight-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .roast-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: #854d0e;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .roast-text {
+      color: #422006;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .interview-footer {
+      background-color: #f3f4f6;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 2px solid #e5e7eb;
+    }
+
+    @media (max-width: 600px) {
+      .interview-header, .interview-body {
+        padding: 20px;
+      }
+      .interview-title {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="interview-container">
+    <!-- INTESTAZIONE -->
+    <header class="interview-header">
+      <span class="badge">🎙️ FantaBagarospi • Zona Mista</span>
+      <h1 class="interview-title">Intervista al Presidente di FC Porcoacciso</h1>
+      <p class="interview-subtitle">«Vertigini in alta quota e beneficenza a domicilio»</p>
+    </header>
+
+    <!-- CORPO DELL'INTERVISTA -->
+    <div class="interview-body">
+
+      <!-- DOMANDA 1 -->
+      <section class="qa-block">
+        <span class="question-tag">1. La frenata sul più bello</span>
+        <p class="question-text">
+          «Presidente, dopo tre vittorie consecutive e un sonoro 4-1 rifilato alla capolista AC Cipichia, sono arrivati uno 0-3 contro IsoTeam e un pareggio contro Mignottingham. È allergico al primo posto o soffre di vertigini quando si avvicina alla vetta?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Porcoacciso</span>
+          <p class="answer-text">
+            «Eh beh, non si può avere tutto dalla vita, stiamo lavorando per migliorare l’aspetto tecnico della squadra. Ci sono un paio di punti su cui lavorare, ma sono promettente e credo in loro.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Batti il 4-1 la capolista e poi ti fai smontare come un mobile Ikea da chi aveva appena finito il cenone dello scudetto: qui non si tratta di vertigini, è proprio sindrome da prestazione in alta quota. E il presidente si definisce pure "promettente": speriamo sia più affidabile delle sue promesse.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 2 -->
+      <section class="qa-block">
+        <span class="question-tag">2. Il gol che non ti aspetti</span>
+        <p class="question-text">
+          «Presidente, è arrivato anche il gol di Floriani Romano. Considerando l'imprevedibilità del marcatore, dobbiamo riconoscerle un'incredibile intuizione di mercato o persino lei, quando ha ricevuto la notifica del gol, ha pensato a un errore dell'applicazione?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Porcoacciso</span>
+          <p class="answer-text">
+            «Floriani è il cosiddetto bomber, un ragazzo incredibile e appena ho avuto la possibilità... non me la sono fatta scappare.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Definire Floriani Romano "il cosiddetto bomber" è come chiamare la pioggerellina di novembre un monsone tropicale. Ha segnato una volta e già parte l'apologia del fenomeno: il server dell'app fantacalcio ha quasi chiesto un'assistenza tecnica per verificare che non fosse un bug.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 3 -->
+      <section class="qa-block">
+        <span class="question-tag">3. Solidarietà sportiva</span>
+        <p class="question-text">
+          «In campionato ha battuto FC Schifo al Cazzo per 3-1, mentre nell'ultima giornata di Coppa Italia è riuscito a perderci per 3-2. Considerando l'attuale situazione dell'avversario, si è trattato di un incidente di percorso o di un'iniziativa benefica a sostegno delle società in difficoltà?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Porcoacciso</span>
+          <p class="answer-text">
+            «Guardi, non mi crederà ma ogni anno la squadra ha timore e teme contro FC Schifo al Cazzo, ovviamente i ragazzi potevano impegnarsi leggermente in più e puntare per lo meno al pareggio ma purtroppo il calcio è questo... è il risultato che conta.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Avere timore reverenziale di una squadra che sta pagando il dazio della vecchiaia è un capolavoro psicologico da far studiare a Coverciano. Praticamente una raccolta fondi mascherata da partita di Coppa Italia: almeno emettete ricevuta fiscale per il gesto di solidarietà.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PIE' DI PAGINA -->
+    <footer class="interview-footer">
+      Redazione <strong>FantaBagarospi</strong> • Se vedete un gol di Floriani Romano, fate uno screenshot prima che sparisca.
+    </footer>
+  </article>
+
+</body>
+</html>

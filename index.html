@@ -16,4 +16,6 @@ function shut(){reader.classList.remove('on');frame.src='about:blank';document.b
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 frame.addEventListener('load',()=>{try{if(frame.src==='about:blank')return;const d=frame.contentDocument;if(!d||d.getElementById('fb-home'))return;const a=d.createElement('a');a.id='fb-home';a.href='../';a.textContent='← Fanta Bagarospi';a.setAttribute('aria-label','Torna alla pagina principale di Fanta Bagarospi');a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;background:#07111f;color:white;text-decoration:none;font:700 13px Arial,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid #35e07d;box-shadow:0 5px 18px rgba(0,0,0,.45);';d.body.appendChild(a)}catch(e){}});
 loadG();loadI();
-</script></body></html>
+</script>
+<script src="assets/navigazione.js" defer></script>
+</body></html>

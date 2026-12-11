@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FantaBagarospi - Intervista a SSC E Friariell</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@600;700&display=swap');
+
+    :root {
+      --bg-page: #f4f4f0;
+      --card-bg: #ffffff;
+      --primary: #111827;
+      --accent: #e11d48; /* Rosso cartellino */
+      --highlight-bg: #fef9c3; /* Giallo ammonizione */
+      --highlight-border: #eab308;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .interview-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: 8px 8px 0px var(--primary);
+      overflow: hidden;
+    }
+
+    /* Header dell'intervista */
+    .interview-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .interview-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .interview-subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      font-style: italic;
+    }
+
+    /* Corpo Q&A */
+    .interview-body {
+      padding: 32px;
+    }
+
+    .qa-block {
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 2px dashed #e5e7eb;
+    }
+
+    .qa-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .question-tag {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-text {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* Risposta Presidente */
+    .answer-box {
+      background-color: #f9fafb;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    /* Frecciatina / Commento pungente */
+    .roast-box {
+      background-color: var(--highlight-bg);
+      border: 2px solid var(--highlight-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .roast-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: #854d0e;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .roast-text {
+      color: #422006;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .interview-footer {
+      background-color: #f3f4f6;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 2px solid #e5e7eb;
+    }
+
+    @media (max-width: 600px) {
+      .interview-header, .interview-body {
+        padding: 20px;
+      }
+      .interview-title {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="interview-container">
+    <!-- INTESTAZIONE -->
+    <header class="interview-header">
+      <span class="badge">🎙️ FantaBagarospi • Zona Mista</span>
+      <h1 class="interview-title">Intervista al Presidente di SSC E Friariell</h1>
+      <p class="interview-subtitle">«Due Champions in bacheca, zero punti di dignità in classifica»</p>
+    </header>
+
+    <!-- CORPO DELL'INTERVISTA -->
+    <div class="interview-body">
+
+      <!-- DOMANDA 1 -->
+      <section class="qa-block">
+        <span class="question-tag">1. Il DNA europeo</span>
+        <p class="question-text">
+          «Presidente, due Champions League in bacheca e oggi ultimo in campionato. Un po' come il Milan, continua ad aggrapparsi alle glorie europee del passato, mentre nel presente regna il nulla cosmico. Ha intenzione di tornare a vincere qualcosa o dovremo sorbirci i documentari sulle due Champions per i prossimi vent'anni?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente SSC E Friariell</span>
+          <p class="answer-text">
+            «Il presidente in estate ha dichiarato: “Quest’anno si fa spesa in Sicilia!” e io ho pensato: “Ah! Finalmente cannoli e arancine in quantità!” E invece si è presentato con 5 ne*ri e 4 appena usciti da una comunità di tossici. DNA europeo una volta… ora DNA sta per Dove i Ne*ri si Accalcano. Per ora accontentatevi dei documentari, sono simpatici. Alle frustate ci sto già pensando.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Alla fine i cannoli sono rimasti in pasticceria e in campo è arrivata solo una scorpacciata di mal di pancia: il documentario più realistico sulla stagione resta comunque "Chi l'ha visto?" versione classifica. E con le frustate ci andrei piano, che qui l'unico a farsi male ogni domenica è il fantallenatore.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 2 -->
+      <section class="qa-block">
+        <span class="question-tag">2. La vittoria dello scudetto personale</span>
+        <p class="question-text">
+          «Dopo aver battuto i campioni in carica di IsoTeam per 2-0, ha rimediato due sconfitte consecutive per 3-0, totalizzando rispettivamente 57 e 58 fantapunti. Presidente, quella contro IsoTeam era la finale del suo campionato? Perché da allora sembrate tutti in vacanza premio.»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente SSC E Friariell</span>
+          <p class="answer-text">
+            «Dopo quella vittoria ho pensato che finalmente le frustate avessero avuto effetto… peccato che poi ho scoperto che invece dell’attaccante avevo frustato l’allenatore di IsoTeam… ha strane perversioni quel tizio, ma almeno mi ha concesso la vittoria in cambio.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Se per fare 57 e 58 fantapunti serve barattare la frusta col tecnico avversario, allora il mercato si è spostato direttamente in un dungeon di periferia. Visto l'andazzo, per le prossime giornate consigliamo di tenere la frusta in borsa e portare direttamente l'asciugamano da mare.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 3 -->
+      <section class="qa-block">
+        <span class="question-tag">3. Il monopolio della Cipichia</span>
+        <p class="question-text">
+          «Tre partite stagionali contro AC Cipichia, tre sconfitte e nemmeno un gol segnato. Presidente, alla prossima sfida pensa di presentarsi regolarmente in campo o preferisce mandare direttamente un bonifico di tre punti?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente SSC E Friariell</span>
+          <p class="answer-text">
+            «Ci sentiamo particolarmente generosi in questa stagione. E io inizio ad avere una fissa per le crocifissioni.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Tre sconfitte su tre senza segnare nemmeno per sbaglio: contro AC Cipichia non serve neppure il bonifico, basta presentarsi con il tabellino già compilato a matita. Quanto alle crocifissioni, in classifica i chiodi li hanno già piantati tutti gli avversari.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PIE' DI PAGINA -->
+    <footer class="interview-footer">
+      Redazione <strong>FantaBagarospi</strong> • Prossimo acquisto societario: tre chiodi, un martello e un 57 d'ufficio.
+    </footer>
+  </article>
+
+  <script src="../assets/navigazione.js" defer></script>
+</body>
+</html>

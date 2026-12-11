@@ -1,19 +1,767 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111f"><title>Fanta Bagarospi</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet"><style>
-:root{--bg:#07111f;--card:#10243a;--line:#1d3954;--green:#35e07d;--lime:#c8ff4c;--white:#f7fbff;--muted:#a9bacb;--red:#ff4d67}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,sans-serif}a{color:inherit}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}header{position:sticky;top:0;z-index:20;background:#07111feF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}nav{height:64px;display:flex;align-items:center;justify-content:space-between}.logo{font:900 18px Montserrat;text-decoration:none}.logo b{color:var(--green)}.links{display:flex;gap:6px}.links a{text-decoration:none;font-size:12px;font-weight:800;padding:9px;border-radius:10px;background:#10243a}.hero{position:relative;overflow:hidden;padding:62px 0 74px;background:radial-gradient(circle at 90% 20%,#35e07d2b,transparent 28%),linear-gradient(145deg,#07111f,#0c263b)}.hero:after{content:'⚽';position:absolute;right:-35px;bottom:-30px;font-size:190px;filter:grayscale(1);opacity:.1}.pill{display:inline-block;color:var(--green);border:1px solid #35e07d66;background:#35e07d16;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.hero h1{font:900 clamp(43px,10vw,76px)/.93 Montserrat;margin:18px 0;letter-spacing:-3px;text-transform:uppercase}.hero h1 span{color:var(--green)}.hero p{max-width:680px;color:#c5d2dc;line-height:1.55;font-size:16px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:26px;max-width:440px}.btn{min-height:48px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:#04110a;font:800 13px Manrope;cursor:pointer;position:relative;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.btn.alt{background:#152c42;color:white;border:1px solid #31516b}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:-29px;position:relative;z-index:2;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);gap:1px}.stat{background:#0d1e30;padding:17px}.stat b{display:block;color:var(--green);font:900 24px Montserrat}.stat span{color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.5px}section{padding:58px 0}.head{margin-bottom:22px}.head small{color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:1.4px}.head h2{font:900 37px/1 Montserrat;margin:7px 0 10px;letter-spacing:-1.5px}.head p{color:var(--muted);line-height:1.5;margin:0}.loading,.empty{background:#0e2134;border:1px dashed #31516b;border-radius:17px;padding:24px;color:var(--muted);text-align:center}.latest{background:linear-gradient(135deg,#153754,#0c2135);border:1px solid #28516f;border-radius:22px;padding:25px;margin-bottom:15px}.latest .num{font:900 85px/.8 Montserrat;color:var(--green);letter-spacing:-6px}.latest h3{font:900 27px/1.1 Montserrat;margin:20px 0 10px}.latest p,.card p,.interview p{color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.interview{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;display:flex;flex-direction:column;min-height:210px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.num2{font:900 34px Montserrat;color:var(--green)}.date{color:var(--muted);font-size:10px}.card h3,.interview h3{font:800 18px/1.25 Montserrat;margin:15px 0 7px}.open{margin-top:auto;border:0;background:none;color:var(--green);padding:10px 0 0;text-align:left;font:800 12px Manrope;cursor:pointer}.interviews{background:#091a2a;border-block:1px solid #17344d}.interview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.itag{color:var(--lime);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px}.quote{border-left:3px solid var(--green);padding-left:12px;color:#d0dbe4;font-style:italic}.reader{display:none;position:fixed;inset:0;z-index:100;background:#02070c;flex-direction:column}.reader.on{display:flex}iframe{width:100%;height:100%;border:0;background:white}footer{padding:28px 0;color:#7890a5;font-size:11px;text-align:center}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.stat{padding:13px 17px}.interview-grid{grid-template-columns:1fr}}@media(max-width:520px){.wrap{width:min(100% - 24px,1120px)}.hero{padding:45px 0 65px}.hero h1{font-size:45px;letter-spacing:-2px}.actions{display:flex;flex-direction:column;width:100%;max-width:none;gap:12px;position:relative;z-index:5}.actions .btn{width:100%;min-height:54px;padding:15px 18px;font-size:14px}.grid{grid-template-columns:1fr}.latest{padding:21px}.latest .num{font-size:73px}.bar a:nth-child(2){display:none}.links a{font-size:11px;padding:8px 7px}section{padding:49px 0}}
-</style></head><body><header><nav class="wrap"><a class="logo" href="./">FANTA <b>BAGAROSPI</b></a><div class="links"><a href="#edicola">📰 L'Edicola</a><a href="#interviste">🎙 Interviste</a></div></nav></header><main><div class="hero"><div class="wrap"><span class="pill">● Lega Fanta Bagarospi</span><h1>Il calcio è serio.<br><span>Noi molto meno.</span></h1><p>Il portale della lega in cui la vittoria è merito, la sconfitta è sfortuna e il giocatore lasciato in panchina segna per dispetto personale.</p><div class="actions"><a class="btn" href="#edicola">📰 Sfoglia l'Edicola</a><a class="btn alt" href="#interviste">🎙 Leggi le interviste</a></div></div></div><div class="wrap"><div class="stats"><div class="stat"><b id="countG">…</b><span>Giornate sotto processo</span></div><div class="stat"><b id="countI">…</b><span>Interviste senza sconti</span></div><div class="stat"><b>0</b><span>Presidenti che ammettono colpe</span></div></div></div><section id="edicola"><div class="wrap"><div class="head"><small>Le Gazzette dei Bagarospi</small><h2>L'Edicola</h2><p>Tutto ciò che accade in campo, più tutto ciò che la redazione decide di aggiungere per peggiorare i rapporti tra i presidenti.</p></div><div id="latest"><div class="loading">Sto cercando l'ultima vittima della redazione…</div></div><div class="grid" id="archive"></div></div></section><section id="interviste" class="interviews"><div class="wrap"><div class="head"><small>Senza filtri e senza avvocati</small><h2>Interviste</h2><p>Domande scomode, risposte discutibili. Ogni presidente ha diritto di parlare. Purtroppo per lui, anche noi.</p></div><div class="interview-grid" id="interviewGrid"><div class="loading">Accendiamo i microfoni e controlliamo gli alibi…</div></div></div></section></main><footer><div class="wrap">Fanta Bagarospi · Passione, bonus e pessime decisioni. La redazione non accetta ricorsi.</div></footer><div class="reader" id="reader"><iframe id="frame" title="Contenuto Fanta Bagarospi"></iframe></div>
-<script>
-const OWNER='rinaldoclemente',REPO='fanta-bagarospi',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const text=(doc,selectors,fallback)=>{for(const s of selectors){const e=doc.querySelector(s);if(e&&e.textContent.trim())return e.textContent.trim()}return fallback};
-async function folder(name){const r=await fetch(API+name,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(`GitHub API ${r.status}`);return (await r.json()).filter(x=>x.type==='file'&&x.name.toLowerCase().endsWith('.html'))}
-async function inspect(file,type){let doc=null;try{const r=await fetch(file.download_url);if(r.ok)doc=new DOMParser().parseFromString(await r.text(),'text/html')}catch(e){}const n=Number((file.name.match(/(\d+)/)||[])[1]||0);if(type==='g'){const title=doc?text(doc,['.hero-headline','h1','title'],`Giornata ${n}`):`Giornata ${n}`;const date=doc?text(doc,['.masthead-subtop span:last-child','time'],'Archivio Fanta Bagarospi'):'Archivio Fanta Bagarospi';const lead=doc?text(doc,['.hero-lead','.masthead-tagline'],`Cronaca della ${n}ª giornata, con fatti verificabili e giudizi molto meno.`):`Cronaca della ${n}ª giornata, con fatti verificabili e giudizi molto meno.`;return{n,title,date,lead,file:`giornali/${file.name}`}}const title=doc?text(doc,['.interview-title','h1','title'],'Intervista Fanta Bagarospi'):'Intervista Fanta Bagarospi';const quote=doc?text(doc,['.interview-subtitle','.quote'],'Le dichiarazioni restano agli atti.'):'Le dichiarazioni restano agli atti.';const team=title.replace(/^intervista (al|alla) presidente (di|della)?\s*/i,'').replace(/^intervista (a|ad)\s*/i,'');return{n,title,quote,team,file:`interviste/${file.name}`}}
-async function loadG(){try{const files=await folder('giornali');const gs=(await Promise.all(files.map(f=>inspect(f,'g')))).sort((a,b)=>b.n-a.n||b.file.localeCompare(a.file));document.getElementById('countG').textContent=gs.length;if(!gs.length)throw Error('empty');const g=gs[0];document.getElementById('latest').innerHTML=`<article class="latest"><span class="pill">Ultimo numero</span><div class="num">${String(g.n).padStart(2,'0')}</div><h3>${esc(g.title)}</h3><p>${esc(g.lead)}</p><button class="btn read" data-file="${esc(g.file)}" data-title="Giornata ${g.n}" type="button">Leggi il giornale →</button></article>`;document.getElementById('archive').innerHTML=gs.slice(1).map(x=>`<article class="card"><div class="top"><span class="num2">${String(x.n).padStart(2,'0')}</span><span class="date">${esc(x.date)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.lead)}</p><button class="open read" data-file="${esc(x.file)}" data-title="Giornata ${x.n}" type="button">APRI IL NUMERO →</button></article>`).join('')}catch(e){document.getElementById('countG').textContent='–';document.getElementById('latest').innerHTML='<div class="empty">Non riesco a leggere la cartella <b>giornali</b>. Controlla che la repository sia pubblica e che i file siano HTML.</div>'}}
-async function loadI(){try{const files=await folder('interviste');const xs=(await Promise.all(files.map(f=>inspect(f,'i')))).sort((a,b)=>b.n-a.n||b.file.localeCompare(a.file));document.getElementById('countI').textContent=xs.length;document.getElementById('interviewGrid').innerHTML=xs.length?xs.map(x=>`<article class="interview"><div class="itag">🎙 ${esc(x.team||'Intervista Fanta Bagarospi')}</div><h3>${esc(x.title)}</h3><div class="quote">${esc(x.quote)}</div><p>Il presidente parla. La redazione ascolta e conserva tutto per il momento peggiore.</p><button class="open read" data-file="${esc(x.file)}" data-title="${esc(x.title)}" type="button">LEGGI L'INTERVISTA →</button></article>`).join(''):'<div class="empty">Nessuna intervista pubblicata. Per ora i presidenti si avvalgono della facoltà di non rispondere.</div>'}catch(e){document.getElementById('countI').textContent='–';document.getElementById('interviewGrid').innerHTML='<div class="empty">Non riesco a leggere la cartella <b>interviste</b>. Controlla nome cartella e visibilità della repository.</div>'}}
-const reader=document.getElementById('reader'),frame=document.getElementById('frame');
-document.addEventListener('click',e=>{const b=e.target.closest('.read');if(!b)return;frame.src=b.dataset.file;reader.classList.add('on');document.body.style.overflow='hidden'});
-function shut(){reader.classList.remove('on');frame.src='about:blank';document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
-frame.addEventListener('load',()=>{try{if(frame.src==='about:blank')return;const d=frame.contentDocument;if(!d||d.getElementById('fb-home'))return;const a=d.createElement('a');a.id='fb-home';a.href='../';a.textContent='← Fanta Bagarospi';a.setAttribute('aria-label','Torna alla pagina principale di Fanta Bagarospi');a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;background:#07111f;color:white;text-decoration:none;font:700 13px Arial,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid #35e07d;box-shadow:0 5px 18px rgba(0,0,0,.45);';d.body.appendChild(a)}catch(e){}});
-loadG();loadI();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gazzetta dei Bagarospi - Edicola &amp; Fantabagarospi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gazzetta-pink: #f4b8cc;
+      --gazzetta-pink-dark: #e89cb6;
+      --gazzetta-ink: #141414;
+      --gazzetta-muted: #383838;
+      --gazzetta-accent: #b80d3d;
+      --gazzetta-card: rgba(255, 250, 252, 0.72);
+      --gazzetta-border: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #d99cb1;
+      color: var(--gazzetta-ink);
+      font-family: 'Source Sans 3', sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 10px 20px;
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--gazzetta-ink);
+    }
+
+    .btn-stampa {
+      appearance: none;
+      border: 2px solid #ffffff;
+      background: var(--gazzetta-accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-stampa:hover {
+      background: #8f082e;
+      transform: translateY(-1px);
+    }
+
+    .paper {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto 32px;
+      padding: 12mm 13mm 14mm;
+      background-color: var(--gazzetta-pink);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--gazzetta-border);
+    }
+
+    .masthead {
+      border-top: 4px solid var(--gazzetta-ink);
+      border-bottom: 3px solid var(--gazzetta-ink);
+      padding: 6px 0 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .masthead-subtop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gazzetta-ink);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .logo-title {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 44px;
+      line-height: 0.96;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      transform: skewX(-7deg);
+      display: inline-block;
+      color: var(--gazzetta-ink);
+      margin: 2px 0;
+    }
+
+    .logo-title span {
+      color: var(--gazzetta-accent);
+    }
+
+    .masthead-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gazzetta-muted);
+      margin-top: 3px;
+    }
+
+    .edicola-bar {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .edicola-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edicola-label {
+      color: var(--gazzetta-accent);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--gazzetta-ink);
+      background: #ffffff;
+      color: var(--gazzetta-ink);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--gazzetta-ink);
+      color: #ffffff;
+    }
+
+    .hero-banner {
+      background: var(--gazzetta-ink);
+      color: #fff6f9;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-left: 6px solid var(--gazzetta-accent);
+    }
+
+    .hero-kicker {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ff9ebb;
+      margin-bottom: 3px;
+    }
+
+    .hero-headline {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 27px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      margin: 0 0 6px;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #f7e6ec;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .article-card {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 10px;
+    }
+
+    .callout-box, .interview-box {
+      background: #ffe6ee;
+      border: 2px solid var(--gazzetta-ink);
+      border-top: 4px solid var(--gazzetta-accent);
+      padding: 8px 10px;
+    }
+
+    .article-tag {
+      display: inline-block;
+      background: var(--gazzetta-accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      line-height: 1.12;
+      text-transform: uppercase;
+      margin: 0 0 5px;
+      color: var(--gazzetta-ink);
+    }
+
+    .article-body {
+      margin: 0;
+      font-size: 12.6px;
+      line-height: 1.4;
+      color: #1b1b1b;
+      text-align: justify;
+    }
+
+    .article-body strong {
+      color: #000000;
+    }
+
+    .tables-section {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .table-box {
+      background: var(--gazzetta-card);
+      border: 1.5px solid var(--gazzetta-border);
+      padding: 8px 9px;
+    }
+
+    .table-heading {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--gazzetta-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .table-heading span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      color: var(--gazzetta-accent);
+      letter-spacing: 0.7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.4px;
+    }
+
+    th {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--gazzetta-ink);
+      color: #ffffff;
+      padding: 4px 5px;
+      text-align: left;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    th.center, td.center {
+      text-align: center;
+    }
+
+    td {
+      padding: 3.5px 5px;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.18);
+      line-height: 1.22;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.first-place td {
+      background: rgba(184, 13, 61, 0.12);
+      font-weight: 700;
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: var(--gazzetta-ink);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .paper-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 2px solid var(--gazzetta-ink);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gazzetta-muted);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        background-color: var(--gazzetta-pink) !important;
+        width: 210mm;
+        height: 297mm;
+      }
+
+      .toolbar, .edicola-bar {
+        display: none !important;
+      }
+
+      .paper {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 10mm 12mm;
+        box-shadow: none;
+        border: none;
+        background-color: var(--gazzetta-pink) !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .paper {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 12px;
+        border: none;
+      }
+
+      .grid-main, .tables-section {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-title {
+        font-size: 32px;
+      }
+
+      .hero-headline {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="toolbar">
+    <button type="button" class="btn-stampa" onclick="window.print()">Stampa</button>
+  </div>
+
+  <main class="paper">
+    <header class="masthead">
+      <div class="masthead-subtop">
+        <span>Lega Fantabagarospi</span>
+        <span>Edicola Ufficiale</span>
+        <span>Zero Pietà · Massima Ironia</span>
+      </div>
+      <div class="logo-title">La Gazzetta <span>dei Bagarospi</span></div>
+      <div class="masthead-tagline">Il quotidiano rosa che non fa sconti a nessuno, nemmeno a chi crede di aver già vinto il torneo</div>
+    </header>
+
+    <nav class="edicola-bar" aria-label="Archivio giornate e interviste">
+      <div class="edicola-row">
+        <span class="edicola-label">Giornali:</span>
+        <a class="nav-pill" data-nav-url="giornali/giornata-2.html" data-share-type="giornata" data-share-subject="2" href="giornali/giornata-2.html">Giornata 2</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-3.html" data-share-type="giornata" data-share-subject="3" href="giornali/giornata-3.html">Giornata 3</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-4.html" data-share-type="giornata" data-share-subject="4" href="giornali/giornata-4.html">Giornata 4</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-5.html" data-share-type="giornata" data-share-subject="5" href="giornali/giornata-5.html">Giornata 5</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-11.html" data-share-type="giornata" data-share-subject="11" href="giornali/giornata-11.html">Giornata 11</a>
+        <a class="nav-pill" data-nav-url="giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12" href="giornali/giornata-12.html">Giornata 12</a>
+      </div>
+      <div class="edicola-row">
+        <span class="edicola-label">Interviste:</span>
+        <a class="nav-pill" data-nav-url="interviste/cipicchia.html" data-share-type="intervista" data-share-subject="AC Cipicchia" href="interviste/cipicchia.html">Pres. AC Cipicchia</a>
+        <a class="nav-pill" data-nav-url="interviste/mignottingham.html" data-share-type="intervista" data-share-subject="Mignottingham Forest" href="interviste/mignottingham.html">Pres. Mignottingham</a>
+        <a class="nav-pill" data-nav-url="interviste/scarsenal.html" data-share-type="intervista" data-share-subject="SCARSENAL" href="interviste/scarsenal.html">Pres. SCARSENAL</a>
+      </div>
+    </nav>
+
+    <section class="hero-banner">
+      <div class="hero-kicker">Archivio &amp; Dispacci di Lega</div>
+      <h1 class="hero-headline">Benvenuti nell'edicola rosa dei Bagarospi: qui nessuno fa sconti!</h1>
+      <p class="hero-lead">
+        Da questa pagina puoi raggiungere le edizioni in <strong>giornali/</strong> e i botta-e-risposta in <strong>interviste/</strong>, aggiornando l'URL in alto e condividendo il link diretto su WhatsApp con il messaggio dedicato.
+      </p>
+    </section>
+
+    <div class="grid-main">
+      <div class="col-left">
+        <article class="article-card" id="dispaccio-giornali" data-url="giornali/giornata-12.html" data-share-type="giornata" data-share-subject="12">
+          <span class="article-tag">Archivio Giornali · Giornata 12</span>
+          <h2 class="article-title">Ultima edizione: Cipicchia in vetta, Scarsenal smemorato</h2>
+          <p class="article-body">
+            Sfoglia le pagine d'archivio nella cartella <strong>giornali/</strong>: dai miracoli senza portiere ai 27.000 assist, fino al controsorpasso in vetta firmato Varela e ai rigori parati da Skorupski.
+          </p>
+        </article>
+
+        <article class="article-card" id="dispaccio-regolamento" data-url="#dispaccio-regolamento" data-share-type="giornata" data-share-subject="Corrente">
+          <span class="article-tag">Vita di Lega · Senza Pietà</span>
+          <h2 class="article-title">I punti totali fanno ridere, conta solo la classifica</h2>
+          <p class="article-body">
+            Ogni settimana c'è chi rivendica la supremazia morale per i punti totali mentre la classifica lo guarda dall'alto. Qui la redazione non fa sconti e fotografa la realtà nuda e cruda del campo.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-right">
+        <article class="interview-box" id="intervista-presidente-cipicchia" data-url="interviste/cipicchia.html" data-share-type="intervista" data-share-subject="AC Cipicchia">
+          <span class="article-tag">Rubrica Interviste · Presidenza</span>
+          <h2 class="article-title">Il presidente di AC Cipicchia: "Varela non si ferma, la vetta è nostra"</h2>
+          <p class="article-body">
+            Dalla cartella <strong>interviste/</strong> arrivano le dichiarazioni a caldo dei presidenti dopo sorpassi, rigori sbagliati e crolli improvvisi. Clicca su WhatsApp per lanciare la discussione nel gruppo.
+          </p>
+        </article>
+
+        <article class="callout-box" id="nota-redazione" data-url="#nota-redazione" data-share-type="giornata" data-share-subject="Bagarospi">
+          <span class="article-tag">Nota Tecnica · Redazione</span>
+          <h2 class="article-title">URL in alto e condivisione rapida</h2>
+          <p class="article-body">
+            Usa i pulsanti in alto a ogni riquadro per tornare a <strong>&lt;- fanta bagarospi</strong>, aggiornare e copiare l'URL oppure inviare subito il link su WhatsApp.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <section class="tables-section">
+      <div class="table-box">
+        <h2 class="table-heading">Cartelle del Sito <span>Struttura</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Percorso</th>
+              <th class="center">Tipo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>index.html</strong></td>
+              <td class="center"><span class="score-pill">Home</span></td>
+            </tr>
+            <tr>
+              <td><strong>giornali/*.html</strong></td>
+              <td class="center"><span class="score-pill">Giornate</span></td>
+            </tr>
+            <tr>
+              <td><strong>interviste/*.html</strong></td>
+              <td class="center"><span class="score-pill">Interviste</span></td>
+            </tr>
+            <tr>
+              <td><strong>bagarospi-nav.js</strong></td>
+              <td class="center"><span class="score-pill">Script</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-box">
+        <h2 class="table-heading">Messaggi WhatsApp <span>Automatici</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Contenuto</th>
+              <th class="num">Testo Generato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pagina di giornale</td>
+              <td class="num">Leggi la pagina di giornale della giornata X</td>
+            </tr>
+            <tr>
+              <td>Intervista presidente</td>
+              <td class="num">Leggi l'intervista del presidente di X</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="paper-footer">
+      <span>La Gazzetta dei Bagarospi · Fantabagarospi</span>
+      <span>Redazione: Zero Pietà, Massima Ironia</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const BASE_SITE_URL = "";
+      const BACK_LABEL = "<- fanta bagarospi";
+      const HOME_URL = "#top";
+
+      const style = document.createElement("style");
+      style.textContent = `
+        .bg-share-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding-bottom: 5px;
+          margin-bottom: 7px;
+          border-bottom: 1px dashed rgba(20, 20, 20, 0.3);
+          font-family: 'Oswald', sans-serif;
+          font-size: 10px;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+        }
+
+        .bg-back {
+          color: #141414;
+          text-decoration: none;
+          font-weight: 700;
+        }
+
+        .bg-back:hover {
+          color: #b80d3d;
+          text-decoration: underline;
+        }
+
+        .bg-share-actions {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+
+        .bg-btn {
+          appearance: none;
+          border: 1px solid #141414;
+          background: #ffffff;
+          color: #141414;
+          font-family: 'Oswald', sans-serif;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+          padding: 2px 7px;
+          border-radius: 2px;
+          cursor: pointer;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          line-height: 1.25;
+        }
+
+        .bg-btn:hover {
+          background: #141414;
+          color: #ffffff;
+        }
+
+        .bg-btn-wa {
+          background: #128c7e;
+          border-color: #0b5e54;
+          color: #ffffff;
+        }
+
+        .bg-btn-wa:hover {
+          background: #0b5e54;
+          color: #ffffff;
+        }
+
+        @media print {
+          .bg-share-bar {
+            display: none !important;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+
+      function getRootDirectoryUrl() {
+        if (BASE_SITE_URL) {
+          return BASE_SITE_URL.replace(/\/+$/, "") + "/";
+        }
+        const loc = window.location;
+        let path = loc.pathname;
+        // Se siamo dentro /giornali/ o /interviste/, risale alla cartella principale
+        path = path.replace(/\/(giornali|interviste)\/[^/]*$/i, "/");
+        if (!path.endsWith("/")) {
+          path = path.replace(/[^/]*$/, "");
+        }
+        return `${loc.origin}${path}`;
+      }
+
+      function buildTargetUrl(rawTarget) {
+        const root = getRootDirectoryUrl();
+        const currentClean = window.location.href.split("#")[0];
+        if (!rawTarget) return currentClean;
+        if (rawTarget.startsWith("http")) return rawTarget;
+        if (rawTarget.startsWith("#")) return `${currentClean}${rawTarget}`;
+        return `${root}${rawTarget.replace(/^\/+/, "")}`;
+      }
+
+      function updateBrowserUrl(url, title) {
+        if (title) document.title = title;
+        try {
+          if (window.location.protocol !== "file:") {
+            window.history.pushState({ url, title }, title || "", url);
+          } else if (url.includes("#")) {
+            window.location.hash = url.slice(url.indexOf("#"));
+          }
+        } catch (_) {}
+      }
+
+      function buildWhatsAppMessage(el, url) {
+        const type = (el.getAttribute("data-share-type") || "").toLowerCase();
+        const subject = el.getAttribute("data-share-subject") || "X";
+
+        if (type === "intervista") {
+          return `Leggi l'intervista del presidente di ${subject}: ${url}`;
+        }
+        if (type === "giornata" || type === "pagina") {
+          return `Leggi la pagina di giornale della giornata ${subject}: ${url}`;
+        }
+        return `Leggi su La Gazzetta dei Bagarospi: ${url}`;
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const input = document.createElement("input");
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand("copy");
+          document.body.removeChild(input);
+        }
+      }
+
+      function mountBar(box, idx) {
+        if (box.querySelector(".bg-share-bar")) return;
+
+        const rawTarget = box.getAttribute("data-url") || (box.id ? `#${box.id}` : `#blocco-${idx + 1}`);
+        const shareUrl = buildTargetUrl(rawTarget);
+        const waText = buildWhatsAppMessage(box, shareUrl);
+
+        const bar = document.createElement("div");
+        bar.className = "bg-share-bar";
+
+        const backLink = document.createElement("a");
+        backLink.className = "bg-back";
+        backLink.href = HOME_URL;
+        backLink.textContent = BACK_LABEL;
+        backLink.addEventListener("click", () => {
+          updateBrowserUrl(buildTargetUrl("#top"), document.title);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "bg-share-actions";
+
+        const urlBtn = document.createElement("button");
+        urlBtn.type = "button";
+        urlBtn.className = "bg-btn";
+        urlBtn.textContent = "Cambia / Copia URL";
+        urlBtn.addEventListener("click", async () => {
+          updateBrowserUrl(shareUrl, document.title);
+          await copyText(shareUrl);
+          const prev = urlBtn.textContent;
+          urlBtn.textContent = "URL aggiornato e copiato!";
+          setTimeout(() => {
+            urlBtn.textContent = prev;
+          }, 1600);
+        });
+
+        const waLink = document.createElement("a");
+        waLink.className = "bg-btn bg-btn-wa";
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.textContent = "WhatsApp";
+        waLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+        waLink.addEventListener("click", () => {
+          updateBrowserUrl(shareUrl, document.title);
+        });
+
+        actions.appendChild(urlBtn);
+        actions.appendChild(waLink);
+        bar.appendChild(backLink);
+        bar.appendChild(actions);
+
+        box.prepend(bar);
+      }
+
+      // Aggiorna l'URL anche quando clicchi sui link in alto della barra edicola
+      document.querySelectorAll(".nav-pill[data-nav-url]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetUrl = buildTargetUrl(pill.getAttribute("data-nav-url"));
+          updateBrowserUrl(targetUrl, document.title);
+        });
+      });
+
+      const blocks = document.querySelectorAll(".article-card, .callout-box, .interview-box");
+      blocks.forEach((box, idx) => mountBar(box, idx));
+    })();
+  </script>
+</body>
+</html>

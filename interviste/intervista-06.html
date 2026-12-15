@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FantaBagarospi - Intervista a FC Myron</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@600;700&display=swap');
+
+    :root {
+      --bg-page: #f4f4f0;
+      --card-bg: #ffffff;
+      --primary: #111827;
+      --accent: #e11d48; /* Rosso cartellino */
+      --highlight-bg: #fef9c3; /* Giallo ammonizione */
+      --highlight-border: #eab308;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .interview-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: 8px 8px 0px var(--primary);
+      overflow: hidden;
+    }
+
+    /* Header dell'intervista */
+    .interview-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .interview-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .interview-subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      font-style: italic;
+    }
+
+    /* Corpo Q&A */
+    .interview-body {
+      padding: 32px;
+    }
+
+    .qa-block {
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 2px dashed #e5e7eb;
+    }
+
+    .qa-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .question-tag {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-text {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* Risposta Presidente */
+    .answer-box {
+      background-color: #f9fafb;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    .answer-text + .answer-text {
+      margin-top: 10px;
+    }
+
+    /* Frecciatina / Commento pungente */
+    .roast-box {
+      background-color: var(--highlight-bg);
+      border: 2px solid var(--highlight-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .roast-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: #854d0e;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .roast-text {
+      color: #422006;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .interview-footer {
+      background-color: #f3f4f6;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 2px solid #e5e7eb;
+    }
+
+    @media (max-width: 600px) {
+      .interview-header, .interview-body {
+        padding: 20px;
+      }
+      .interview-title {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="interview-container">
+    <!-- INTESTAZIONE -->
+    <header class="interview-header">
+      <span class="badge">🎙️ FantaBagarospi • Zona Mista</span>
+      <h1 class="interview-title">Intervista al Presidente di FC Myron</h1>
+      <p class="interview-subtitle">«Da zero punti a sei gol: la rimonta tra ritiri mistici e mogli in allerta»</p>
+    </header>
+
+    <!-- CORPO DELL'INTERVISTA -->
+    <div class="interview-body">
+
+      <!-- DOMANDA 1 -->
+      <section class="qa-block">
+        <span class="question-tag">1. Dal coma profondo al 6-1</span>
+        <p class="question-text">
+          «Presidente, dopo un avvio di stagione da incubo, con quattro sconfitte nelle prime quattro giornate, MYRON sembrava già destinato a un campionato da comparsa. Poi la squadra si è improvvisamente svegliata, arrivando anche a rifilare un 6-1 a SCARSENAL. Ci spiega cosa è successo? Avete cambiato allenatore o avete semplicemente smesso di schierare i giocatori al contrario?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Myron</span>
+          <p class="answer-text">
+            «Dopo un avvio decisamente sottotono, insieme a tutto lo staff tecnico ci siamo seduti a tavolino per analizzare attentamente l’andamento della squadra. Ci siamo resi conto che, continuando con quel passo, avremmo rischiato seriamente di ritrovarci sul lastrico!»
+          </p>
+          <p class="answer-text">
+            «Abbiamo quindi deciso di prendere in mano la situazione, organizzando ritiri settimanali e lavorando soprattutto sul morale dei giocatori, dando loro la possibilità di sfogare le tensioni accumulate anche attraverso attività alternative. Questa scelta si è rivelata vincente e ci ha permesso di ritrovare entusiasmo, compattezza e soprattutto di ottenere risultati brillanti negli ultimi mesi.»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            Quattro sconfitte in quattro giornate per poi rifilare sei pere a SCARSENAL: più che una svolta tattica sembra l'effetto collaterale delle "attività alternative" nei ritiri settimanali. Ammettilo presidente: le prime quattro domeniche avevate semplicemente messo la formazione a testa in giù.
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 2 -->
+      <section class="qa-block">
+        <span class="question-tag">2. Il fantasma di un punto</span>
+        <p class="question-text">
+          «L’anno scorso ha perso il campionato all’ultima giornata, una di quelle batoste che lasciano il segno. Quest’anno è partito malissimo, ma adesso sta tentando una rimonta importante. Presidente, è ancora convinto di poter vincere oppure, quando vede la classifica, controlla compulsivamente quante giornate mancano per paura di rivivere quell’incubo?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Myron</span>
+          <p class="answer-text">
+            «Il nostro obiettivo è uno solo, chiaro e indiscutibile: vincere il campionato! Lo scorso anno, per un solo punto, non siamo riusciti a raggiungere questo traguardo e ci è rimasto inevitabilmente un po’ di amaro in bocca. Quest’anno, però, siamo determinati a prenderci ciò che ci è sfuggito. Stiamo lavorando tanto e soprattutto bene, con impegno e dedizione, per trasformare questo obiettivo in realtà.»
+          </p>
+          <p class="answer-text">
+            «Non ci spaventa nulla, non guardiamo in casa degli altri e non abbiamo bisogno di fare i conti con nessuno. Non stiamo nemmeno a contare le giornate che mancano alla fine del campionato, né a osservare i risultati delle altre squadre. Il nostro unico pensiero è il campo: affrontare ogni partita con la stessa fame, la stessa determinazione e la voglia di vincerle tutte. Poi, alla fine, tireremo le somme. Ma una cosa è certa: faremo di tutto per arrivare fino in fondo e prenderci il primo posto!»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            "Non stiamo nemmeno a contare le giornate": certo, ci credo tantissimo, ma scommettiamo che la notte prima del turno decisivo il presidente fa l'appello di tutti i calciatori contandoli sulle dita come al primo giorno d'asilo? Quella ferita da un punto brucia ancora, altro che "non ci spaventa nulla".
+          </p>
+        </div>
+      </section>
+
+      <!-- DOMANDA 3 -->
+      <section class="qa-block">
+        <span class="question-tag">3. Il segreto (molto) riservato</span>
+        <p class="question-text">
+          «Presidente, dopo aver recuperato terreno e dimostrato di poter battere chiunque, MYRON sembra aver ritrovato fiducia. Ma dopo il finale della scorsa stagione, la domanda è inevitabile: quest’anno avete imparato a gestire la pressione oppure state semplicemente rimandando il prossimo infarto sportivo all’ultima giornata?»
+        </p>
+
+        <div class="answer-box">
+          <span class="speaker-name">🗣️ Presidente FC Myron</span>
+          <p class="answer-text">
+            «Abbiamo trovato un ottimo rimedio per gestire ansie e tensioni, sia all’interno dello staff che tra i giocatori. Considerati i risultati ottenuti, è inevitabile affermare che stia funzionando alla grande!»
+          </p>
+          <p class="answer-text">
+            «Qual è questo rimedio? Beh, preferirei non svelarlo pubblicamente… non vorrei che le mogli dei diretti interessati si rivoltassero contro di noi! Sono sicuro che capirete e apprezzerete la mia discrezione!»
+          </p>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">🟨 La stoccata dell'inviato</div>
+          <p class="roast-text">
+            La famosa "gestione dello spogliatoio" che fa scattare l'allarme rosso tra le consorti: a questo punto la redazione si chiede se il vero segreto tattico non sia un abbonamento collettivo a qualche locale notturno o un fornitore locale molto creativo. Se a maggio scoppia l'infarto, almeno sarà per troppa euforia e non per il solito gol preso al novantaduesimo.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PIE' DI PAGINA -->
+    <footer class="interview-footer">
+      Redazione <strong>FantaBagarospi</strong> • Se cercate il presidente di FC Myron, non chiamate a casa: chiedete alle mogli.
+    </footer>
+  </article>
+
+  <script src="../assets/navigazione.js" defer></script>
+</body>
+</html>
